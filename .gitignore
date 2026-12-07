@@ -1,0 +1,13 @@
+.anchor
+.DS_Store
+target
+**/*.rs.bk
+node_modules
+test-ledger
+.yarn
+.surfpool
+.keys
+.env
+runs/*.tmp
+runs/desk-*
+runs/tmp-*
