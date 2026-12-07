@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>원주만큼만 대사 화면</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root { --ink:#16181d; --sub:#5b6270; --line:#e3e6eb; --bg:#f6f7f9; --card:#fff; --ok:#0b7a53; --okbg:#e7f5ef; --bad:#b3261e; --badbg:#fdecea; --wait:#8a5a00; --waitbg:#fff4d6; --accent:#1f4fd8; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family: Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size:15px; line-height:1.5; }
+  header { padding:20px 28px 14px; border-bottom:1px solid var(--line); background:var(--card); }
+  h1 { margin:0; font-size:22px; font-weight:700; letter-spacing:-0.02em; }
+  header p { margin:4px 0 0; color:var(--sub); }
+  header a, .log a, td a { color:var(--accent); text-decoration:none; }
+  main { padding:18px 28px 40px; max-width:1320px; margin:0 auto; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:16px; }
+  .bar .group { display:flex; gap:6px; align-items:center; padding:8px 10px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+  .bar .label { font-size:12px; color:var(--sub); margin-right:2px; }
+  button { font:inherit; font-size:14px; padding:7px 12px; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; }
+  button:hover { border-color:#b9c0cc; }
+  button.primary { background:var(--ink); color:#fff; border-color:var(--ink); }
+  button.warn { color:var(--bad); border-color:#efc4c0; }
+  button:disabled { opacity:.45; cursor:default; }
+  #busy { font-size:13px; color:var(--wait); min-height:20px; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; }
+  .card h2 { margin:0; font-size:17px; font-weight:700; }
+  .card .who { color:var(--sub); font-size:13px; margin:2px 0 14px; word-break:break-all; }
+  .nums { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
+  .num { border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+  .num .k { font-size:12px; color:var(--sub); }
+  .num .v { font-size:26px; font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:-0.02em; }
+  .num.ok { background:var(--okbg); border-color:#bfe3d3; } .num.ok .v { color:var(--ok); }
+  .num.bad { background:var(--badbg); border-color:#f3c5c0; } .num.bad .v { color:var(--bad); }
+  .num.wait { background:var(--waitbg); border-color:#f0dc9c; } .num.wait .v { color:var(--wait); }
+  .verdict { margin:10px 0 14px; font-weight:600; }
+  .verdict.ok { color:var(--ok); } .verdict.bad { color:var(--bad); } .verdict.wait { color:var(--wait); }
+  .small { font-size:13px; color:var(--sub); }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums; }
+  th { font-weight:600; color:var(--sub); font-size:12px; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12px; }
+  .tag.ok { background:var(--okbg); color:var(--ok); } .tag.bad { background:var(--badbg); color:var(--bad); } .tag.none { background:#eef0f3; color:var(--sub); }
+  h3 { font-size:13px; color:var(--sub); font-weight:600; margin:16px 0 6px; }
+  .log { max-height:260px; overflow:auto; font-size:13px; border-top:1px solid var(--line); }
+  .log div { padding:5px 0; border-bottom:1px solid #f0f1f4; }
+  .log .t { color:#9aa1ad; font-variant-numeric:tabular-nums; margin-right:6px; }
+  .log .refused { color:var(--bad); font-weight:600; }
+  section.exp { margin-top:18px; }
+  .exp td.bad { color:var(--bad); font-weight:700; background:var(--badbg); }
+  .exp td.ok { color:var(--ok); font-weight:700; background:var(--okbg); }
+  .exp td.mid { color:var(--wait); font-weight:700; background:var(--waitbg); }
+</style>
+</head>
+<body>
+<header>
+  <h1>원주만큼만</h1>
+  <p>국내 장부에 입고된 원주 수량과 솔라나에 발행된 수량을 맞춰 보는 화면입니다. 같은 입고를 두 가지 발행 방식으로 나란히 처리합니다.
+  <span id="where"></span></p>
+  <p class="small">양쪽 중계 서버는 같은 코드이고 답이 없으면 새 트랜잭션을 만들어 다시 보냅니다. 서버를 더 조심스럽게 만든 경우의 결과는 아래 실측 표에 있습니다. 종목과 수량은 가상 예시입니다.</p>
+</header>
+<main>
+  <div class="bar">
+    <div class="group"><span class="label">국내 장부</span><button class="primary" data-post="/api/lock">원주 1,000좌 입고 기록</button></div>
+    <div class="group"><span class="label">중계 서버</span>
+      <button data-post="/api/relay" data-body='{"fault":"none"}'>정상 처리</button>
+      <button data-post="/api/relay" data-body='{"fault":"drop"}'>응답 유실</button>
+      <button data-post="/api/relay" data-body='{"fault":"crash"}'>강제 종료 뒤 재시작</button></div>
+    <div class="group"><span class="label">입고 없이 발행</span>
+      <button class="warn" data-post="/api/attack" data-body='{"kind":"serverKey"}'>서버 키로 시도</button>
+      <button class="warn" data-post="/api/attack" data-body='{"kind":"registrarKey"}'>원주보관기관 키로 한도 넘기기</button></div>
+    <div class="group"><span class="label">투자자</span><button data-post="/api/release">500좌 태우고 해지 신청</button></div>
+    <span id="busy"></span>
+  </div>
+  <div class="cols">
+    <div class="card" id="plain"></div>
+    <div class="card" id="wonju"></div>
+  </div>
+  <section class="card exp" id="exp"></section>
+</main>
+<script>
+const fmt = (n) => Number(n).toLocaleString('ko-KR');
+const time = (iso) => new Date(iso).toLocaleTimeString('ko-KR', { hour12: false });
+const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const TITLES = {
+  plain: ['서버 키 발행', '발행 권한을 중계 서버 키가 갖습니다. 몇 좌를 찍을지는 서버가 정합니다.'],
+  wonju: ['원주만큼만', '발행 권한을 프로그램 계정이 갖습니다. 원주보관기관이 서명한 입고 한 건에 한 번만 찍힙니다.'],
+};
+
+function card(name, t, logs) {
+  const pendingAmount = t.locks.filter((l) => name === 'wonju' ? !l.receipt : !l.inJournal).reduce((s, l) => s + l.amount, 0);
+  let cls = 'ok', verdict = '장부와 체인이 맞습니다.';
+  if (t.diff > 0) { cls = 'bad'; verdict = `체인에 ${fmt(t.diff)}좌가 더 있습니다. 입고된 원주 없이 발행된 수량입니다.`; }
+  else if (t.diff < 0) { cls = 'wait'; verdict = `체인이 ${fmt(-t.diff)}좌 적습니다. 발행을 기다리는 입고가 있습니다.`; }
+  const rows = t.locks.map((l) => `<tr><td>${l.lockNo}</td><td>${fmt(l.amount)}</td><td>${
+    name === 'wonju'
+      ? (l.receipt ? '<span class="tag ok">체인에 영수증 있음</span>' : '<span class="tag none">아직 발행 전</span>')
+      : (l.inJournal ? '<span class="tag none">서버 장부에 처리 기록</span>' : '<span class="tag none">서버 장부에 기록 없음</span>')
+  }${l.landed > 1 ? ` <span class="tag bad">발행 트랜잭션 ${l.landed}건이 들어감</span>` : ''}</td></tr>`).join('');
+  const chain = t.chain
+    ? `<p class="small">체인에 적힌 값: 발행 한도 ${fmt(t.chain.cap)} / 발행 누계 ${fmt(t.chain.minted)} / 소각 누계 ${fmt(t.chain.burned)} / 원주 인도 확인 ${fmt(t.chain.released)} / 영수증 ${fmt(t.chain.lockCount)}장</p>`
+    : `<p class="small">체인에는 입고별 기록이 없습니다. 어느 입고로 몇 좌가 찍혔는지는 서버 장부만 압니다.</p>`;
+  const mine = logs.filter((l) => l.track === name).slice(0, 30).map((l) =>
+    `<div><span class="t">${time(l.at)}</span><span class="${l.outcome === 'refused' ? 'refused' : ''}">${esc(l.text)}</span>${l.url ? ` <a href="${l.url}" target="_blank" rel="noopener">트랜잭션 보기</a>` : ''}</div>`).join('');
+  return `<h2>${TITLES[name][0]}</h2>
+    <div class="who">${TITLES[name][1]}<br>발행 권한 ${t.authority}${t.mintUrl ? ` <a href="${t.mintUrl}" target="_blank" rel="noopener">종목 보기</a>` : ''}</div>
+    <div class="nums">
+      <div class="num"><div class="k">국내 장부의 입고 원주</div><div class="v">${fmt(t.ledger.lockedNet)}</div></div>
+      <div class="num"><div class="k">솔라나 유통량</div><div class="v">${fmt(t.supply)}</div></div>
+      <div class="num ${cls}"><div class="k">차이(체인 − 장부)</div><div class="v">${t.diff > 0 ? '+' : ''}${fmt(t.diff)}</div></div>
+    </div>
+    <div class="verdict ${cls}">${verdict}</div>
+    ${chain}
+    <h3>입고 목록(최근 12건)</h3>
+    <table><tr><th>입고 번호</th><th>수량</th><th>상태</th></tr>${rows || '<tr><td colspan="3" class="small">아직 입고가 없습니다.</td></tr>'}</table>
+    <h3>기록</h3><div class="log">${mine || '<div class="small">아직 기록이 없습니다.</div>'}</div>`;
+}
+
+async function refresh() {
+  const s = await (await fetch('/api/state')).json();
+  document.getElementById('where').innerHTML = `체인 ${s.cluster}, 종목 ${esc(s.issue)}, 프로그램 ${s.programUrl ? `<a href="${s.programUrl}" target="_blank" rel="noopener">${s.program}</a>` : s.program}`;
+  document.getElementById('busy').textContent = s.busy ? `${s.busy} 처리 중입니다.` : '';
+  document.querySelectorAll('button[data-post]').forEach((b) => { b.disabled = !!s.busy; });
+  for (const name of ['plain', 'wonju']) document.getElementById(name).innerHTML = card(name, s.tracks[name], s.logs);
+}
+
+async function experiment() {
+  const e = await (await fetch('/api/experiment')).json();
+  const el = document.getElementById('exp');
+  if (!e) { el.innerHTML = '<h2>고장 주입 실측</h2><p class="small">아직 실측 기록이 없습니다.</p>'; return; }
+  const setups = Object.keys(e.setups); const faults = Object.keys(e.faults);
+  const cell = (s, f) => {
+    const c = e.cells.find((x) => x.setup === s && x.fault === f);
+    if (!c) return '<td class="small">미측정</td>';
+    const cls = c.overIssuedTrials === 0 ? 'ok' : c.overIssuedTrials === c.trials ? 'bad' : 'mid';
+    const extra = c.refusedTx ? `, 체인이 거부한 트랜잭션 ${c.refusedTx}건` : '';
+    const body = `${c.overIssuedTrials}/${c.trials}<div class="small">입고 ${fmt(c.lockedTotal)}, 발행 ${fmt(c.supply)}${extra}</div>`;
+    return `<td class="${cls}">${c.mintUrl ? `<a href="${c.mintUrl}" target="_blank" rel="noopener" style="color:inherit">${body}</a>` : body}</td>`;
+  };
+  el.innerHTML = `<h2>고장 주입 실측</h2>
+    <p class="small">${e.cluster}에서 칸마다 입고 ${e.n}건을 처리했습니다. 숫자는 입고한 수량보다 많이 발행된 건수입니다. 고장을 정해 놓고 넣은 재현 기록이라 대부분의 칸은 전부 아니면 0으로 나옵니다. 측정 ${new Date(e.startedAt).toLocaleString('ko-KR')}, 기록 파일 runs/${e.file}</p>
+    <table><tr><th>넣은 고장</th>${setups.map((s) => `<th>${esc(e.setups[s].label)}</th>`).join('')}</tr>
+    ${faults.map((f) => `<tr><td>${esc(e.faults[f].label ?? e.faults[f])}</td>${setups.map((s) => cell(s, f)).join('')}</tr>`).join('')}</table>`;
+}
+
+document.querySelectorAll('button[data-post]').forEach((b) => b.addEventListener('click', async () => {
+  await fetch(b.dataset.post, { method: 'POST', headers: { 'content-type': 'application/json' }, body: b.dataset.body || '{}' });
+  refresh();
+}));
+refresh(); experiment();
+setInterval(refresh, 1200); setInterval(experiment, 15000);
+</script>
+</body>
+</html>
