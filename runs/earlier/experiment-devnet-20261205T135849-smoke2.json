@@ -1,0 +1,487 @@
+{
+  "cluster": "devnet",
+  "program": "2X9Yysee1kuBvpnmq4QRE5fFiFpduHVxZoBpefRK6k6R",
+  "programSha256": "97474f5072637a25d803f488c4dd1bb70be390650d8bafdbad5642108b80ed5a",
+  "startedAt": "2026-12-05T13:58:49.058Z",
+  "n": 2,
+  "amountPerLock": 1000,
+  "params": {
+    "dropHoldMs": 2500,
+    "relayerWaitMs": 20000,
+    "pollMs": 1000,
+    "restartDelayMs": 2000,
+    "standbyDelayMs": 2000,
+    "attestTtlSeconds": 600,
+    "capPerCell": 4000,
+    "chainMinusLocalClockSeconds": -1
+  },
+  "setups": {
+    "naive-plain": {
+      "design": "naive",
+      "target": "plain",
+      "label": "서버 키 발행, 답이 없으면 새 트랜잭션으로 재시도"
+    },
+    "careful-plain": {
+      "design": "careful",
+      "target": "plain",
+      "label": "서버 키 발행, 같은 트랜잭션만 재전송"
+    },
+    "wal-plain": {
+      "design": "wal",
+      "target": "plain",
+      "label": "서버 키 발행, 보내기 전에 기록"
+    },
+    "naive-marker": {
+      "design": "naive",
+      "target": "marker",
+      "label": "서버 키 발행에 표식 계정, 답이 없으면 새 트랜잭션으로 재시도"
+    },
+    "naive-wonju": {
+      "design": "naive",
+      "target": "wonju",
+      "label": "원주만큼만, 답이 없으면 새 트랜잭션으로 재시도"
+    }
+  },
+  "faults": {
+    "none": {
+      "label": "고장 없음"
+    },
+    "drop": {
+      "label": "응답 유실: 트랜잭션은 들어갔고 답은 2.5초 뒤 끊김"
+    },
+    "crash0": {
+      "label": "강제 종료 뒤 바로 재시작",
+      "kind": "crash",
+      "delayMs": 0
+    },
+    "crash2s": {
+      "label": "강제 종료 뒤 2초 지나 재시작",
+      "kind": "crash",
+      "delayMs": 2000
+    },
+    "standby2s": {
+      "label": "대기 서버가 2초 뒤 같은 입고를 처리(서버마다 장부가 따로)",
+      "kind": "standby",
+      "delayMs": 2000
+    },
+    "rogue": {
+      "label": "정상 처리 뒤 서버 키로 입고 없는 발행을 한 번 더 시도",
+      "kind": "rogue"
+    }
+  },
+  "cells": [
+    {
+      "setup": "naive-wonju",
+      "fault": "rogue",
+      "trials": 2,
+      "lockedTotal": 2000,
+      "supply": 2000,
+      "overIssuedTrials": 0,
+      "underIssuedTrials": 0,
+      "secondSubmissionReachedChain": 2,
+      "identicalResendTrials": 0,
+      "refusedTx": 2,
+      "refusedReasons": {
+        "WrongAttestationSigner": 2
+      },
+      "unknownTx": 0,
+      "mint": "FTheP5E99dQ89J8dS5orvr7eyPeiKrT5YouEt626FsSR",
+      "investor": "EEqqmx8jnvCZhkKCKEVNLAS31aPWmmdRghATGnJnPDT5",
+      "receipts": 2,
+      "supplyMatchesTrials": true,
+      "trialsDetail": [
+        {
+          "i": 1,
+          "lockNo": "LOCK-20261205-000001",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "3j7gTsxbg23gvxG1zttreKEVrZAjKPUsauthKykBMp97F6PZiRndmWqxcXYMp3ZjKR1dpVoX1kL99skDLPV3htEC",
+              "outcome": "landed"
+            },
+            {
+              "signature": "41b6crjpuhhUTgr8QVBFYM1Tf7dkkFBavPoydZgoUXDuHg8d6N16G6A2mL6XRZz48NU9BhYGj8EC9cTHuNbCM93f",
+              "outcome": "refused",
+              "reason": "WrongAttestationSigner"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 2,
+          "lockNo": "LOCK-20261205-000002",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "36o4WQGk1Vv4hwE6d6AysUrTZsPQ1vYGFc7sVz1rRH4sjbViQtKzDp97oPk22BJcHDvvV56ai26JmhaSqytz797n",
+              "outcome": "landed"
+            },
+            {
+              "signature": "2AKuhCVa41ePM5QcAqw6P1X7PHaWL7pBeZqBb1WTr4vuT7WExJoJboePMminoyE7DeMA4SMZZjzxjCLmv94kq6HV",
+              "outcome": "refused",
+              "reason": "WrongAttestationSigner"
+            }
+          ],
+          "events": "signed,done"
+        }
+      ]
+    },
+    {
+      "setup": "naive-marker",
+      "fault": "rogue",
+      "trials": 2,
+      "lockedTotal": 2000,
+      "supply": 4000,
+      "overIssuedTrials": 2,
+      "underIssuedTrials": 0,
+      "secondSubmissionReachedChain": 2,
+      "identicalResendTrials": 0,
+      "refusedTx": 0,
+      "refusedReasons": {},
+      "unknownTx": 0,
+      "mint": "J7WqRmVrz1qpkQic7vYbSWAzEEyTjcYCP9TtRFL2FhgZ",
+      "investor": "6nCXrXiaurvCemaHfAu1AqUJ7NCN2xsZZyH4eCfgf9SY",
+      "supplyMatchesTrials": true,
+      "trialsDetail": [
+        {
+          "i": 1,
+          "lockNo": "LOCK-20261205-000001",
+          "locked": 1000,
+          "minted": 2000,
+          "over": 1000,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 2,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "62QCXGifEEdeT3cqx2WGdthJRvQXp3ZCTELY3K9uGFNaufkjJndtbsScLMoQbPukj3Vnqvdxq8Jmvr4g5ttcucmp",
+              "outcome": "landed"
+            },
+            {
+              "signature": "4doRdguya1QTNdsaXqy1mgawrMmF8znyrMswYAUG1KFFbjrmivABkzswKUGjS4AVdUhGLtRfpkceue979UDG2BnK",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 2,
+          "lockNo": "LOCK-20261205-000002",
+          "locked": 1000,
+          "minted": 2000,
+          "over": 1000,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 2,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "2B1CG7imuYg2DYgyQR6y1HFVoHip9wPVj6LdNFiW2jzW5SZ2hGmngKJegYdBFGARxcw8irkyGgaHsMPDvZ67cLJF",
+              "outcome": "landed"
+            },
+            {
+              "signature": "4yd7Sr8fHD5QpHYU7y2CaDCNbYbbzEHpGNCgU3NdruF8yKob51Qk8tVGtXzGqqF2idfCVD8tWZedDKdfBXYnH6AM",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done"
+        }
+      ]
+    },
+    {
+      "setup": "careful-plain",
+      "fault": "crash2s",
+      "trials": 2,
+      "lockedTotal": 2000,
+      "supply": 4000,
+      "overIssuedTrials": 2,
+      "underIssuedTrials": 0,
+      "secondSubmissionReachedChain": 2,
+      "identicalResendTrials": 0,
+      "refusedTx": 0,
+      "refusedReasons": {},
+      "unknownTx": 0,
+      "mint": "6oa2G2UgXWwJzuYr7rbXnFS4miueMSVyU1icvxbwpAA2",
+      "investor": "5kaEk9wsEWYVMgZh1YYgKQt8MtRiJNndyek8L6SkTwuC",
+      "supplyMatchesTrials": true,
+      "trialsDetail": [
+        {
+          "i": 1,
+          "lockNo": "LOCK-20261205-000001",
+          "locked": 1000,
+          "minted": 2000,
+          "over": 1000,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 2,
+          "refused": 0,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "34YfTJ1Pk4VhNauJnph7sJ1od2af6cbEhzCkNMp7CtXAvS1ST8SGSGKFHFtfY7rkbZ2ennUbF1vkrjzcnqBQXD2z",
+              "outcome": "landed"
+            },
+            {
+              "signature": "4p2od7WvnT7RZ3w6igmp95BdbmVETMbvTHQkfUhnRHXkjdQUoD1fuvVJK7DoX6GBTzjzACucoWH34Xxog8noffBy",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,killed,signed,done"
+        },
+        {
+          "i": 2,
+          "lockNo": "LOCK-20261205-000002",
+          "locked": 1000,
+          "minted": 2000,
+          "over": 1000,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 2,
+          "refused": 0,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "2HGjzXCd72pTZzS7TBWNcgHQhQy61aZTzYMZwXqdUErbNkCC1eigLF4V7SUjfQr7fAuJGc7iEiBDQrp11RXcg7d1",
+              "outcome": "landed"
+            },
+            {
+              "signature": "5zoFdwDVEzjUMV9sg7kAnBu1hgbANq2dA58LXnviZGUpCK9zwfZg8zqyZQpb1ZZn6iJSF18qzjVe8Q1mvUDXXRwa",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,killed,signed,done"
+        }
+      ]
+    },
+    {
+      "setup": "wal-plain",
+      "fault": "standby2s",
+      "trials": 2,
+      "lockedTotal": 2000,
+      "supply": 4000,
+      "overIssuedTrials": 2,
+      "underIssuedTrials": 0,
+      "secondSubmissionReachedChain": 2,
+      "identicalResendTrials": 0,
+      "refusedTx": 0,
+      "refusedReasons": {},
+      "unknownTx": 0,
+      "mint": "66zZzAJEQSoRkFDK2K9K7vGQ1JzVyoEVpGQpNFZTXuge",
+      "investor": "8c6vnDGcRqRwDX52AeiEgLVVwS757BHTERNqCcS3yPP2",
+      "supplyMatchesTrials": true,
+      "trialsDetail": [
+        {
+          "i": 1,
+          "lockNo": "LOCK-20261205-000001",
+          "locked": 1000,
+          "minted": 2000,
+          "over": 1000,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 2,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "2mXnY5zq4XBENGj7tx4nQsDJo38BBW6SkMsnDxTBGkakfSCY9SDHt7Qh9avQsrnL6deza38vG98EoqcKkSbTFpjN",
+              "outcome": "landed"
+            },
+            {
+              "signature": "4UHvumFx6ZP3aRNKDFUtdfdabYwKacqspr9xRiYqLCxr85RCjHByWiShNhTCXX7SiiSUqwL9E5Bp2uqqrzLM6MRW",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done,signed,done"
+        },
+        {
+          "i": 2,
+          "lockNo": "LOCK-20261205-000002",
+          "locked": 1000,
+          "minted": 2000,
+          "over": 1000,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 2,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "3bA3e6QzwKvWGUWH9pMhJyqcSmxVgMGtHBAvGJYfdTWn9k8hXV3bGBSRnJUPk2yU5Gbhj5ahg8GfC28VSCrHuU6S",
+              "outcome": "landed"
+            },
+            {
+              "signature": "kHfCbudFQLQxNbbEsh9zU7gGwkKMcjQEsbRaR7xBMmH97V5e5jqgbyCmoFYvcJLSbcGseuKXxmDDfd9oiEeuV6f",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done,signed,done"
+        }
+      ]
+    },
+    {
+      "setup": "naive-wonju",
+      "fault": "drop",
+      "trials": 2,
+      "lockedTotal": 2000,
+      "supply": 2000,
+      "overIssuedTrials": 0,
+      "underIssuedTrials": 0,
+      "secondSubmissionReachedChain": 2,
+      "identicalResendTrials": 0,
+      "refusedTx": 2,
+      "refusedReasons": {
+        "LockAlreadyMinted": 2
+      },
+      "unknownTx": 0,
+      "mint": "SuTaGgmctuC8q2Us6f4TsCdgJEyHAPSVfzDedoVBoZj",
+      "investor": "A9CGckwDYc9H49jUKq15hB2iw2BgUiiKZVzNYRd2ivAL",
+      "receipts": 2,
+      "supplyMatchesTrials": true,
+      "trialsDetail": [
+        {
+          "i": 1,
+          "lockNo": "LOCK-20261205-000001",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "4mVW1v4haLweTWhbGxqEFMC4BPTgmk5vjPhvy2LqyhZY3tDuYizPYiwHCA4K8URzdVpcdNGxhce3dPTTc5vSARmN",
+              "outcome": "landed"
+            },
+            {
+              "signature": "3JVSnDDpRaR4sakitoSjK4StguYNJEyabCpiECZTnBJaYSK59QL7k4NVxqc6i6HftzW2xqWYjsbc45XFj7vbHykk",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,no_answer,signed,refused_already_minted"
+        },
+        {
+          "i": 2,
+          "lockNo": "LOCK-20261205-000002",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "3GHjPrRaFqiv3LHZ27j5kqLwbpTjNmQsjsMCpk2DjjAmZqEWm6R8RrC971GTAo7H26oXWTYCopg7Q3HvJDcKj4og",
+              "outcome": "landed"
+            },
+            {
+              "signature": "3pBjf7tVvsBbZT4BuFjAfYkHYVSaTbNb5F8iJFVXoeEUPCQGcHFHiMME3qf8w2REqhWyGYQTwrRdxTKuk5giMu1Z",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,no_answer,signed,refused_already_minted"
+        }
+      ]
+    },
+    {
+      "setup": "careful-plain",
+      "fault": "crash0",
+      "trials": 2,
+      "lockedTotal": 2000,
+      "supply": 3000,
+      "overIssuedTrials": 1,
+      "underIssuedTrials": 0,
+      "secondSubmissionReachedChain": 1,
+      "identicalResendTrials": 0,
+      "refusedTx": 0,
+      "refusedReasons": {},
+      "unknownTx": 1,
+      "mint": "FZCQy749enwEdTCACrYgkVMrBbBfDC6BEB6KYfQkSKQK",
+      "investor": "8BVK6FyHQBrxLMZfKiNc3gkj8FTFzZtDiSmfpamZds3Y",
+      "supplyMatchesTrials": true,
+      "trialsDetail": [
+        {
+          "i": 1,
+          "lockNo": "LOCK-20261205-000001",
+          "locked": 1000,
+          "minted": 2000,
+          "over": 1000,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 2,
+          "refused": 0,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "4Cts3B5p6XGZ72TSvgoembTMMe16fKwR4WgGwzkNmbBwA872mf5esD9thVtjJ4w65RompQz8UpJnocuhaXKGS4Gc",
+              "outcome": "landed"
+            },
+            {
+              "signature": "4arbXM8EzJ2cTbhFnaSogz84CpdFjMcBVVDmGGMThKpETQ3whkgFpQjPtf8KG4oKyDEzLMrVGhUdwgvgJRMmAEqd",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,killed,signed,done"
+        },
+        {
+          "i": 2,
+          "lockNo": "LOCK-20261205-000002",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 1,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "4ziW1rPRBShZ4SA6q13y6iZ94q6wRdqi5WG1hwR9zknwcPMY1TWT6HYQ3gxhsZ97sVKqKRj2YePiG23eYaKn7dAf",
+              "outcome": "unknown"
+            },
+            {
+              "signature": "2g1S4FVquZHXzZcRYxKcMdw1baKdjokkoiLzM4xrVBcnaxhAFtRwyrmEtLz2xET3gDD4mXtmvPUq5KjnViogQymg",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,killed,signed,done"
+        }
+      ]
+    }
+  ],
+  "finishedAt": "2026-12-05T14:01:47.202Z"
+}

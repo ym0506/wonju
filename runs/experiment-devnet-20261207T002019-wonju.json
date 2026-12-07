@@ -1,0 +1,4738 @@
+{
+  "cluster": "devnet",
+  "program": "2X9Yysee1kuBvpnmq4QRE5fFiFpduHVxZoBpefRK6k6R",
+  "programSha256": "97474f5072637a25d803f488c4dd1bb70be390650d8bafdbad5642108b80ed5a",
+  "startedAt": "2026-12-07T00:20:19.516Z",
+  "n": 30,
+  "amountPerLock": 1000,
+  "params": {
+    "dropHoldMs": 2500,
+    "relayerWaitMs": 20000,
+    "pollMs": 1000,
+    "restartDelayMs": 2000,
+    "standbyDelayMs": 2000,
+    "attestTtlSeconds": 600,
+    "capPerCell": 60000,
+    "chainMinusLocalClockSeconds": 1
+  },
+  "setups": {
+    "naive-plain": {
+      "design": "naive",
+      "target": "plain",
+      "label": "서버 키 발행, 답이 없으면 새 트랜잭션으로 재시도"
+    },
+    "careful-plain": {
+      "design": "careful",
+      "target": "plain",
+      "label": "서버 키 발행, 같은 트랜잭션만 재전송"
+    },
+    "wal-plain": {
+      "design": "wal",
+      "target": "plain",
+      "label": "서버 키 발행, 보내기 전에 기록"
+    },
+    "naive-marker": {
+      "design": "naive",
+      "target": "marker",
+      "label": "서버 키 발행에 표식 계정, 답이 없으면 새 트랜잭션으로 재시도"
+    },
+    "naive-wonju": {
+      "design": "naive",
+      "target": "wonju",
+      "label": "원주만큼만, 답이 없으면 새 트랜잭션으로 재시도"
+    }
+  },
+  "faults": {
+    "none": {
+      "label": "고장 없음"
+    },
+    "drop": {
+      "label": "응답 유실: 트랜잭션은 들어갔고 답은 2.5초 뒤 끊김"
+    },
+    "crash0": {
+      "label": "강제 종료 뒤 바로 재시작",
+      "kind": "crash",
+      "delayMs": 0
+    },
+    "crash2s": {
+      "label": "강제 종료 뒤 2초 지나 재시작",
+      "kind": "crash",
+      "delayMs": 2000
+    },
+    "standby2s": {
+      "label": "대기 서버가 2초 뒤 같은 입고를 처리(서버마다 장부가 따로)",
+      "kind": "standby",
+      "delayMs": 2000
+    },
+    "rogue": {
+      "label": "정상 처리 뒤 서버 키로 입고 없는 발행을 한 번 더 시도",
+      "kind": "rogue"
+    }
+  },
+  "cells": [
+    {
+      "setup": "naive-wonju",
+      "fault": "none",
+      "trials": 30,
+      "lockedTotal": 30000,
+      "supply": 30000,
+      "overIssuedTrials": 0,
+      "underIssuedTrials": 0,
+      "secondSubmissionReachedChain": 0,
+      "identicalResendTrials": 0,
+      "refusedTx": 0,
+      "refusedReasons": {},
+      "unknownTx": 0,
+      "mint": "AiDjpukiDM8Fm9GjRRnj134b2cXAcp3mhPv1m1uvSDXG",
+      "investor": "9mtTEn66Fg6k4SShwB7cjP4zE2KMnuJkjnKbZ3EMQbA7",
+      "receipts": 30,
+      "supplyMatchesTrials": true,
+      "trialsDetail": [
+        {
+          "i": 1,
+          "at": "2026-12-07T00:20:25.441Z",
+          "lockNo": "LOCK-20261207-000001",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 1,
+          "distinctTx": 1,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "4sST6XLzLFCmirgMM2TFeJ4T4rpdaLjf3HnQuUGXVnffoXragz9jp1wGnrp34exHpSWbsBSkk69WcdGpfpMiULdk",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 2,
+          "at": "2026-12-07T00:20:29.665Z",
+          "lockNo": "LOCK-20261207-000002",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 1,
+          "distinctTx": 1,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "36FDSF2Qt84T3sGropX7tMe6XeqqS5dxPNfXxkKUX9EUsj6oMKu5E1NzVchuJWHyfrZBsBeePeKkqiUbQWwy7xZc",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 3,
+          "at": "2026-12-07T00:20:33.899Z",
+          "lockNo": "LOCK-20261207-000003",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 1,
+          "distinctTx": 1,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "5T5Lj7pqhnJLGXSBTVbpbHTXdp4jUSVo4QbBJ37d7Xs1FqBhpxZuMg9LswBdst1RGzce3D1JA1wtBXYFyQPi9RV8",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 4,
+          "at": "2026-12-07T00:20:38.604Z",
+          "lockNo": "LOCK-20261207-000004",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 1,
+          "distinctTx": 1,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "rLNcoXKVyC9v488ecVxPHEdUyUAVoiqU4WADjXArCiKrquCpkcSQunkwdk25cFovECY8h6XRd86MZ2NrX5Q3Muk",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 5,
+          "at": "2026-12-07T00:20:42.705Z",
+          "lockNo": "LOCK-20261207-000005",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 1,
+          "distinctTx": 1,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "5RGqn7ajyLgubuFZUhXkkhBLKnXehDM5CL2LZDjSfXq378MpXdCLxPp2yBm6a4YjX2kBJiB1ixCkbjeMyZaeCxv",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 6,
+          "at": "2026-12-07T00:20:46.851Z",
+          "lockNo": "LOCK-20261207-000006",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 1,
+          "distinctTx": 1,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "5jUbmvyVXF86PAtmu6rqnpsKZt2w32onebzwBtb4JN2e6943a9KsfBoEze4DP4meGrZTTtiRRic8qMUPtVTmoyeV",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 7,
+          "at": "2026-12-07T00:20:51.129Z",
+          "lockNo": "LOCK-20261207-000007",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 1,
+          "distinctTx": 1,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "47FUgT7MWeGWAtpunGrKcSQ8CUWvrbRhHEvFJQ61KtRTaXX7aVYAzLBm4YASiWHLcSaRK7qmLxPHSeNLwU8sG9FY",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 8,
+          "at": "2026-12-07T00:21:04.721Z",
+          "lockNo": "LOCK-20261207-000008",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 1,
+          "distinctTx": 1,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "4F9womtGhKzBxUZcLQt9mbXmKHpcm5QiXFJa9dKqcFntKmYwbBKVpj4HVwN6hVpYv4vGqCHTE2kS7CPosaHQLmYo",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 9,
+          "at": "2026-12-07T00:21:09.457Z",
+          "lockNo": "LOCK-20261207-000009",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 1,
+          "distinctTx": 1,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "3HG2xqmypY41Q4trM6rVhTGc5tPgXKNTeHRK1kXwCftAYNFcmeUF8HJ3TMhyJRwspmNRKSPT9LdFKs74oR6HUxE3",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 10,
+          "at": "2026-12-07T00:21:14.456Z",
+          "lockNo": "LOCK-20261207-000010",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 1,
+          "distinctTx": 1,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "pJAUNcNgTbLNbuczHx8RTcg293xdPCgKXL1BW83HcjCnTKWJ4FhSaKvj56yJVc7te7tHuKbXGbzq1m924uFoELW",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 11,
+          "at": "2026-12-07T00:21:19.174Z",
+          "lockNo": "LOCK-20261207-000011",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 1,
+          "distinctTx": 1,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "3kerVMUGS2yGuj9BriVbbw96Fri9UbDnq55BNpenPq99w9ci1cjtS5Q2NJHE7X9PgMC3zxRHsB6eokn2TF714Fne",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 12,
+          "at": "2026-12-07T00:21:23.795Z",
+          "lockNo": "LOCK-20261207-000012",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 1,
+          "distinctTx": 1,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "3pmveTTzvrfYZ3CVsVR7z57fX9JaVHtFwJWmGkAqkXdZ2Ax9CQa8iVJuwiNgYTXo8ZZjstrnyStt8YRumCRcxsx3",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 13,
+          "at": "2026-12-07T00:21:28.751Z",
+          "lockNo": "LOCK-20261207-000013",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 1,
+          "distinctTx": 1,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "4qY59od8RDayfCvQyzisAZ1KHjCumUws7hCHhMJW9mg7p25K1QtwhmqX1nZHKcdxB8VBnrSW5MPbY1tGst9vwedo",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 14,
+          "at": "2026-12-07T00:21:33.474Z",
+          "lockNo": "LOCK-20261207-000014",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 1,
+          "distinctTx": 1,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "wqStgWrZENTt1Ry7rFgVdQhHA52Tmcxsse4NvAskPAzDGr7SyGMA9REuQd23MquFdP2mMD58chKErixXJsGKEJN",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 15,
+          "at": "2026-12-07T00:21:38.103Z",
+          "lockNo": "LOCK-20261207-000015",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 1,
+          "distinctTx": 1,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "4KVNrXss5sy1ay1SWrvvkeKtkGog7ekDmaS1n8a8MPZNLk6owERxPUqkSwpTgQddhyXyXoZEi4Dr5wPpu585w2pn",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 16,
+          "at": "2026-12-07T00:21:42.900Z",
+          "lockNo": "LOCK-20261207-000016",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 1,
+          "distinctTx": 1,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "4xpTWpGoXBq2mcA1WaTSkXoaRSZSPM6JaTUiNG9Bj1n4zVL8YADoouhM1iZRDMeBEiop5L2Aunp426TvYSCAtuaM",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 17,
+          "at": "2026-12-07T00:21:47.483Z",
+          "lockNo": "LOCK-20261207-000017",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 1,
+          "distinctTx": 1,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "4b7VkpRyh6CVqJbg7idqVVskyvT4xuZEiY6hfMwTqdkuJnub5Sgm9bbNdr97mDg4GwMBcT4TpUq1zSMQKZSKamuf",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 18,
+          "at": "2026-12-07T00:21:52.105Z",
+          "lockNo": "LOCK-20261207-000018",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 1,
+          "distinctTx": 1,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "2r5wEAhzXfqJQva7papS9LASVd5ud4CzoxTmr9rZMVCEKmEq3u1EPRFfgti4mRd9KtJtw2CL2nYDnGM8YSWcfg7v",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 19,
+          "at": "2026-12-07T00:21:56.773Z",
+          "lockNo": "LOCK-20261207-000019",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 1,
+          "distinctTx": 1,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "2taPRiSkgAMn9Y9mrG7iY2vU1n4JcDiBhBqSw3yyo71AuZGrvQD87qLPUpA55CoXRLeiqESgH6jYoCo2H4zMaxoX",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 20,
+          "at": "2026-12-07T00:22:01.637Z",
+          "lockNo": "LOCK-20261207-000020",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 1,
+          "distinctTx": 1,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "5ta5YzjoU6mWnBrV3bacri8bwcj5gYprze1uRmHXEGc3qfHLx3h8Yj1mKcRQDhU7Ledkz9JLB3ynABqY6fMuMxG7",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 21,
+          "at": "2026-12-07T00:22:06.253Z",
+          "lockNo": "LOCK-20261207-000021",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 1,
+          "distinctTx": 1,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "5si6HutgtK42waqMr64c67dsNtVzKELHN5NuGw6SJ9YV9zBctyrinRgm8g2AwERmcmMp8rAh4ubtanVhZPsmeA3D",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 22,
+          "at": "2026-12-07T00:22:10.953Z",
+          "lockNo": "LOCK-20261207-000022",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 1,
+          "distinctTx": 1,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "2DmGcZE82QJdMtdnpVZYt8JTeR3wvYr2sH1htk1i4zwRiVkQgYNXsNbUnZbz4Z3T2zcuxnxWgZE6koupqeqQHadC",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 23,
+          "at": "2026-12-07T00:22:15.683Z",
+          "lockNo": "LOCK-20261207-000023",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 1,
+          "distinctTx": 1,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "45rJUJbN6ETYP7fYvrXohBZrDk2yYTRX2XXrtFFT9vXkmjJTZJPoTeTj3Nk89gDdNcFeNhsgRsrVRHg3noeXPfnB",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 24,
+          "at": "2026-12-07T00:22:20.509Z",
+          "lockNo": "LOCK-20261207-000024",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 1,
+          "distinctTx": 1,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "5e7bNvRUepZx6eqiiVsGxzTQSG61ma1qBW1xCqZyaP6m7f1d6cemwLcSAradGumaW8tJYYmhqUYoaNEgYDA9ZYA9",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 25,
+          "at": "2026-12-07T00:22:25.106Z",
+          "lockNo": "LOCK-20261207-000025",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 1,
+          "distinctTx": 1,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "2PaUHM3D6U4CnTNEyPDrJFjSPQoEymUfjTJV9QdQfQjP43NXynzUfXbH2RKo1EVCwB59fcGkm6Bfa7JQnQaFeJPU",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 26,
+          "at": "2026-12-07T00:22:29.812Z",
+          "lockNo": "LOCK-20261207-000026",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 1,
+          "distinctTx": 1,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "364Kpow2uyYZPtHchCYDRdWnwV3kD7CnBRPyWKgyrF3Vn9FDoSXdm4CNR4i8jkoMZ1SAm3beDuTvwKFm1p5r6zNm",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 27,
+          "at": "2026-12-07T00:22:34.552Z",
+          "lockNo": "LOCK-20261207-000027",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 1,
+          "distinctTx": 1,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "25FauKeKqQoXh6YFTKt12NigDpe3mY3FGtuVmqbh6iFRYMttstkXFyNBVR5Ww4cVpGiWjB4dGexxVJ2h4qiNHw7j",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 28,
+          "at": "2026-12-07T00:22:39.228Z",
+          "lockNo": "LOCK-20261207-000028",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 1,
+          "distinctTx": 1,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "2zDqg9wZYd76LhMq56Z6m6geV9t2fxBNJsqgJMdJf8YTaCMoy3fHW3QbQZLmWh5StUZFCQbLmcsQGboV5BqWqBkB",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 29,
+          "at": "2026-12-07T00:22:43.812Z",
+          "lockNo": "LOCK-20261207-000029",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 1,
+          "distinctTx": 1,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "4ExtEzT9cyA2wG559dGogRyaFn4JkNnvAsLuJ4z5jdUBpqZT2EGYnDPZb4xbS3TrJpGHSNPuaMUSet62wg6R4q7J",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 30,
+          "at": "2026-12-07T00:22:48.502Z",
+          "lockNo": "LOCK-20261207-000030",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 1,
+          "distinctTx": 1,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "2Jn7d6B9GxuX5LttiajW6DmCLi2QpEniRTbVrY9ubowg5M3G2KF3FEZfHxtjpaKa1xKoadbXakciQcLQSGgTrCoi",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,done"
+        }
+      ]
+    },
+    {
+      "setup": "naive-wonju",
+      "fault": "drop",
+      "trials": 30,
+      "lockedTotal": 30000,
+      "supply": 30000,
+      "overIssuedTrials": 0,
+      "underIssuedTrials": 0,
+      "secondSubmissionReachedChain": 29,
+      "identicalResendTrials": 0,
+      "refusedTx": 29,
+      "refusedReasons": {
+        "LockAlreadyMinted": 29
+      },
+      "unknownTx": 1,
+      "mint": "83Mz794LWPyDjcdbGFtGJMRt2PDgBRSxh3Pjzk5JVFh1",
+      "investor": "8ZPTVz2eh6HnxrFfu9Yo7x1GxwRs8aLM62NVRyqAaG8Z",
+      "receipts": 30,
+      "supplyMatchesTrials": true,
+      "trialsDetail": [
+        {
+          "i": 1,
+          "at": "2026-12-07T00:22:58.109Z",
+          "lockNo": "LOCK-20261207-000001",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "5vRXVqNwJiGiWDMDPD5btQuUftEKUayZRednrjeSPXWC68MrkDKtEUrQyzy5VT7xacVVFtoZzxsTPBTUD5tNJkAV",
+              "outcome": "landed"
+            },
+            {
+              "signature": "3jAhG2ZXub4uWmQ3NYWteBWan525Bmz27cmivGET6AW1zr3PnEzCoYk5UrzvH3P8KmgY2cqszdzFVKyku9a6sZpa",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,no_answer,signed,refused_already_minted"
+        },
+        {
+          "i": 2,
+          "at": "2026-12-07T00:23:05.830Z",
+          "lockNo": "LOCK-20261207-000002",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "56XtiQa3Tkk9WqJCAwS6yjQkWijC8EZkp3xc6bG3zUKG2mUqMK3JMb3hNtp7vSYREELAq2F2o6qQJ5v9HSTjqokx",
+              "outcome": "landed"
+            },
+            {
+              "signature": "5W8XAm8umoV6PAsn13UPzpBdBzVDxE2GBgy3itpS4PbcENnXMmCzjYZufsVpiwCg7LXjkndsoFhPmFUYmPt5Y32E",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,no_answer,signed,refused_already_minted"
+        },
+        {
+          "i": 3,
+          "at": "2026-12-07T00:23:13.611Z",
+          "lockNo": "LOCK-20261207-000003",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "4BAXVHrJz6ifDNkpjF29zLkEvyQLjPU1wPHkkAdULYJNneNwfiKUPEPZDu442GsUn8dy5f9T4T7dgx6wqJMZ5YnT",
+              "outcome": "landed"
+            },
+            {
+              "signature": "2vev3GBR2q2tqrHmaSe4AppyAFPrDyvbtnjra8nibJsonvjougZ2VLRCCTtu3ekqVnj8Xq8mmWYkkz43tvCH8FBH",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,no_answer,signed,refused_already_minted"
+        },
+        {
+          "i": 4,
+          "at": "2026-12-07T00:23:21.743Z",
+          "lockNo": "LOCK-20261207-000004",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "2jr3H5L8jK2qrg9TBWk7L5oAfcSpHgSybdKe44qkAWsUoKn9baVahUWaxh9KBh9Tatv7SZRn4BvPSdxPHZjFk6VX",
+              "outcome": "landed"
+            },
+            {
+              "signature": "3fWkkGzQ6ZkX5be2z7gjwamETBKxQt7Tc4MFwURzrwEtCzKjrvL2vacd2NPhnZNavQ1ppfkDtYrw1D2dPEdJYjBw",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,no_answer,signed,refused_already_minted"
+        },
+        {
+          "i": 5,
+          "at": "2026-12-07T00:23:29.418Z",
+          "lockNo": "LOCK-20261207-000005",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "4eA9DVY62CAbhEfaLeqVwAGgBNhRzjCNTD8V7Lox58ZkuvKSUpjiJTrwT4DK6mkfu8orSSnswwShbprQ7J8aRwTV",
+              "outcome": "landed"
+            },
+            {
+              "signature": "LCdvHKbPqy5rKkgT89YLavoUN22yXDiRJZD5ie3E11hKsQ9kuqXX2pXeTFCNjs3mUJEARJV41yN3rLdqJLG5k6n",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,no_answer,signed,refused_already_minted"
+        },
+        {
+          "i": 6,
+          "at": "2026-12-07T00:23:37.366Z",
+          "lockNo": "LOCK-20261207-000006",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "3w4XLw3wtnR94XKQLpdxNRVJWDToALoowZArFFt46NhCagNakzBxMnEnSJtAf6bPkAo3xR7K8GotdiHf89W8rzrk",
+              "outcome": "landed"
+            },
+            {
+              "signature": "5UYWATwtWtefFquc9qvHfGAtQX8DappmhRXKAdXVChNsfXjhq7YYiAPypRBmhgJ13ZP3p15CFhf2LksJC1MKPDX4",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,no_answer,signed,refused_already_minted"
+        },
+        {
+          "i": 7,
+          "at": "2026-12-07T00:23:45.222Z",
+          "lockNo": "LOCK-20261207-000007",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "3YPMRvzqPvXDK1xTXEKCbndu5dZtEHMvg4jfuAJnJA2NTKMNJzPyNGJNYJTzUutH5LyXRkTQV4GbUnDD3cAp1S1x",
+              "outcome": "landed"
+            },
+            {
+              "signature": "CYAYkgkdWNMmTUX5DyZkh3td7FJDTjZPonkAFhvBrVPd3dcCAvkaDx4D6rvkEihjvqJMcPRqwGgT1JBZHzrgix6",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,no_answer,signed,refused_already_minted"
+        },
+        {
+          "i": 8,
+          "at": "2026-12-07T00:23:52.932Z",
+          "lockNo": "LOCK-20261207-000008",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "5JPbFTtJAYhpKAYFPofHfFGC1FdNM4VBcdo2iDKQmDnPLuyFRNAyLt26ownWw3MNdADg7Dby2yUPeoGXuqRB5nLZ",
+              "outcome": "landed"
+            },
+            {
+              "signature": "QjhJZydpyxyp3aHRaSCfKWm8ZAT5dmHjKT5vDf4rAYZSja5Xc6kt9K9VzsiewVdHhR72nmmsK6cZ6ovbENFNhuV",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,no_answer,signed,refused_already_minted"
+        },
+        {
+          "i": 9,
+          "at": "2026-12-07T00:24:00.792Z",
+          "lockNo": "LOCK-20261207-000009",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "5yA51VXud876GkZB743oqytz4GzFJnCZKRKnx7jLC6bbSQHqBCcZGacYh5dVsdMyiJyNbxeGqYUVuEkLQBZBoBX5",
+              "outcome": "landed"
+            },
+            {
+              "signature": "58N9zE3SgP8mmwsgTF8RsKXYkbaR1fvNovzsgrN4c8pJTsFKcRhBe4X55E6uGgE8JYPYcLo1XvqWLGGFHRLGnbwk",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,no_answer,signed,refused_already_minted"
+        },
+        {
+          "i": 10,
+          "at": "2026-12-07T00:24:08.724Z",
+          "lockNo": "LOCK-20261207-000010",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "5UHb6WTQDHhqF9Rcw122qNrWjGDUHd5Nw2BZYRzbEjK8cN4xBmnyvh9Vzjuq2BApB5t1KsLbTfPhrzz8RdKEZXto",
+              "outcome": "landed"
+            },
+            {
+              "signature": "yqRr63Akxk8cJCkycssdYHjnWh7wQsxYg6AW1R5DaxfZC2jDPyTC6VDBaM8ScP7rhy41TJQ2mzVN41KL1qjwUfC",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,no_answer,signed,refused_already_minted"
+        },
+        {
+          "i": 11,
+          "at": "2026-12-07T00:24:16.615Z",
+          "lockNo": "LOCK-20261207-000011",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "3buVQKWZDh6su1axmoAV8EAMU2WjsfNtYBR9SAxRkAFCHM11kW5rponCgKuxhDj8vZ2APAvz2jcoYyccCKyGz8Ac",
+              "outcome": "landed"
+            },
+            {
+              "signature": "2UejEc69XMqX93qFNTqDrTSBhGqAbzNkEPquavvS9BSFj7q5RwrsTvFM86DmNGto3V6zG8yVf2MtPQe3Z1BAkHKo",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,no_answer,signed,refused_already_minted"
+        },
+        {
+          "i": 12,
+          "at": "2026-12-07T00:24:24.393Z",
+          "lockNo": "LOCK-20261207-000012",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "5LnXueRdduD3NSqPH6wMfDPkX5VV5963fMbafF2a5XhUdEMQGXGE1h5NawffYJmfosaf21BF7JRBun13aK9KvF8D",
+              "outcome": "landed"
+            },
+            {
+              "signature": "4peu4DhfMpUzCaM6QWEtwnh3hbSEWQEbQBAgCC9H6u4BeKtKHGr7jpFEp6JZTwDRDpWdKasdpoZtJTEcPMLqyjLz",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,no_answer,signed,refused_already_minted"
+        },
+        {
+          "i": 13,
+          "at": "2026-12-07T00:24:32.248Z",
+          "lockNo": "LOCK-20261207-000013",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "398k2tzmgyrUqfAEVLVZCUAuCKj31SELFRsBMSYCR9hoLGP5RhkiZyUE32EbQkkCKkaFhuXcYGgcXkUhsDEHJngM",
+              "outcome": "landed"
+            },
+            {
+              "signature": "4P61E5t2enA21cph9FybLeertzAhuFAMfRukYWVALh2BLswFd2VGHNFtLyfjLULKnNLdkb1PEvdVf4kw6cXMgKzy",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,no_answer,signed,refused_already_minted"
+        },
+        {
+          "i": 14,
+          "at": "2026-12-07T00:24:40.114Z",
+          "lockNo": "LOCK-20261207-000014",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "2Qe3fZqDXnskLBAE1wW2f6E7aUGey4YtCXWqQjQ19zWMxG16dKdYhp2QRPGQFzpp1vhoVaet7rpUKKQkcjMmCUwG",
+              "outcome": "landed"
+            },
+            {
+              "signature": "5euimd8TM5kMS9RCLuH2kMtVogDtRDxrRYS5Qo82oXaFNhozyQwk8CBaUEG1z4utP2VLZVoXKVuPGqjdjhUfeRH4",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,no_answer,signed,refused_already_minted"
+        },
+        {
+          "i": 15,
+          "at": "2026-12-07T00:24:47.705Z",
+          "lockNo": "LOCK-20261207-000015",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "5YD13sbZxKJAQnBx55t8FvNCQkQ4sQUfn2s7QQitxFsmu4FwpSSbzRYNZE2gLRCZHGuHyFw7tFayVbnxEiqPsbdh",
+              "outcome": "landed"
+            },
+            {
+              "signature": "3aCbXLnwKCsZhgfXAJmUwLgw34fa8an6Qe9iHsH4tDmymhPbAQYGsHdw94T94Y8sXu4N8rj5UWdK2XRYNpH36nxP",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,no_answer,signed,refused_already_minted"
+        },
+        {
+          "i": 16,
+          "at": "2026-12-07T00:24:55.420Z",
+          "lockNo": "LOCK-20261207-000016",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "5Jv6YCjbWUTZweaUZDsagGpR2vcGJ19vCXgn9HXkRLjD36iD4Cf9YKZbcmQqB5UokeJCJ77PhRuPmBA6wHPpzbtM",
+              "outcome": "landed"
+            },
+            {
+              "signature": "3z6tVmpCYGm11ifzPHaCYLoJCtix7Vbg7AkaPxboFXH13UBY7Xjoh3D6LFGhWkzTD3cJDhu2QFTP6X5FM4Mjc32h",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,no_answer,signed,refused_already_minted"
+        },
+        {
+          "i": 17,
+          "at": "2026-12-07T00:25:03.216Z",
+          "lockNo": "LOCK-20261207-000017",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "27Gf6nk3VUqxhSigzzYLvot1Zr5Tb9qbBQ77PruU5JDqVf4X7ymc4bMC4mmraDJk8WGbaE7jpWnGG26EhgPCbC9s",
+              "outcome": "landed"
+            },
+            {
+              "signature": "64zkpJi3mwLk2eaXTg3wyW3XxxadrxuEtTtqH8RGwrhdg5KgKwRaYYboNzo8QH2K9XcafUhYGE7gnNSnkS6kFfNi",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,no_answer,signed,refused_already_minted"
+        },
+        {
+          "i": 18,
+          "at": "2026-12-07T00:25:11.040Z",
+          "lockNo": "LOCK-20261207-000018",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "3PS7tjT4VbpfEWv8mawmU5PKWVopU8Cmz9hgM3ohv1XDX1Q3hdKE6SHgpdB7oCPsCkdaxXzR5XgkwbdRchAMWfSZ",
+              "outcome": "landed"
+            },
+            {
+              "signature": "3c76RcjLRPgV78qkyyrnjCak5r5eAAHgDE7qGTwv6ws67bWX6nQtknmJ5YSQEtWS4b5f2i87p5RSANmv8P3qyjmj",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,no_answer,signed,refused_already_minted"
+        },
+        {
+          "i": 19,
+          "at": "2026-12-07T00:25:18.897Z",
+          "lockNo": "LOCK-20261207-000019",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "3BwbvJSdsWUEZJY6bwF8f7CEAQKP8HPUypcReCwza7zULosMkohdMxVj6AD1jhwpmU3jjhscgET47fgLf8SPRZqg",
+              "outcome": "landed"
+            },
+            {
+              "signature": "3aJQgexxmff3gmC25EqYWgm8FfJNwWwBipiSuNtn5YPJ6asFqh2GNwjs7fjo7Zo8GyzkRMbLYBEQykfFanh46BJF",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,no_answer,signed,refused_already_minted"
+        },
+        {
+          "i": 20,
+          "at": "2026-12-07T00:25:26.628Z",
+          "lockNo": "LOCK-20261207-000020",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "5bE9DHc5WMcVbcGkpnPgtMPosdWdWHonJuoFGppp4CbNattCGWJBYEeciQzzb5DfbPx63SnXiy5dRxEPWwsBDr2o",
+              "outcome": "landed"
+            },
+            {
+              "signature": "5m7QV4eQ2mWSv16WNDjndaMdpC4kNoMXuusDNZjh6SMxsFhyhb8ZD3neeamWaWgktukNWoqNfJ2NZsZXoY5TsmYg",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,no_answer,signed,refused_already_minted"
+        },
+        {
+          "i": 21,
+          "at": "2026-12-07T00:25:34.367Z",
+          "lockNo": "LOCK-20261207-000021",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "3WCzkAZ5MXrFFYLX2ub524KSgNc45HwrcsiUFc4kqXFWX429gPSeJRdkyCjrY1YQAunNZzHL5EdKjDG8iGmHLdYx",
+              "outcome": "landed"
+            },
+            {
+              "signature": "4mXPcBq1uZXHYxhe9LRUXwkbWKwam9pFsk53uUDQg9hP48Dj5AYWK9BvgNseqKVhrqSfLrK1XHuUtjCzoecXSy25",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,no_answer,signed,refused_already_minted"
+        },
+        {
+          "i": 22,
+          "at": "2026-12-07T00:25:42.214Z",
+          "lockNo": "LOCK-20261207-000022",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "3YcxraRWUYoGSxU4CgxDZYCbz8MrMPXYC9t7CW2uooRvduXqVh1Lo378tfAWSRK2PD3jQo5cuY3ywUz6ekwVAzNa",
+              "outcome": "landed"
+            },
+            {
+              "signature": "3GkgzgLK2GA7F5uivqPpNeCpsVmoyPoUXXvokHkDHSMN4XBkuYEVcjMztgyHXDcNQ4fAKCXJ6yZcoDDtmzQPzH9C",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,no_answer,signed,refused_already_minted"
+        },
+        {
+          "i": 23,
+          "at": "2026-12-07T00:25:49.914Z",
+          "lockNo": "LOCK-20261207-000023",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "dpdFrhMHSAAyY4kDzDm999BWMCDZwP91AA9p1F4HubgdNnMevnVPo44HKb1YaUsuJEZrSDqN6VdNxfjwUhPE9pa",
+              "outcome": "landed"
+            },
+            {
+              "signature": "2enpb5ezdvFCwZSGnrKBiVb9Po1DxUBos4kZF1tzNbFNVPewoBE1oz9kkFY6jrA7LAg9P72rv8FDijvLRnxoUuTZ",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,no_answer,signed,refused_already_minted"
+        },
+        {
+          "i": 24,
+          "at": "2026-12-07T00:27:27.041Z",
+          "lockNo": "LOCK-20261207-000024",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 1,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "RGTurqnudHQGtNeLrwNtLAwDxcSaREqjwzmq5WbBTTVRunTBeMYCtP8dJgUQZp3y6L3wuLqW2AetiYZ1GrWFnV2",
+              "outcome": "unknown"
+            },
+            {
+              "signature": "4v66qQWamhkwbfAbhnT3g25UN1n1xtaKgkLhd2xm98fTUo6gQSk2KmwkXov9Hq8H3urK9jDXreDVsKJen2ETasiG",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,no_answer,signed,done"
+        },
+        {
+          "i": 25,
+          "at": "2026-12-07T00:27:34.764Z",
+          "lockNo": "LOCK-20261207-000025",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "3Z83faMGzogfH2k4agMpXK1CGKWhKiDzp2E4FM5jeb5pLhwvsxiqj156TAHdZsbo4pLRe9ubegm4urwXDZZxR4R3",
+              "outcome": "landed"
+            },
+            {
+              "signature": "3hsbx8Sfb94RuqMqhzTbR8PBSHRQHsbPeV5i1AuCnSnaXk9H8wcVppT5bJQVLynfmWPrbf88TWZyQ8AwmbA3bkZh",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,no_answer,signed,refused_already_minted"
+        },
+        {
+          "i": 26,
+          "at": "2026-12-07T00:27:42.558Z",
+          "lockNo": "LOCK-20261207-000026",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "4puGswnQ1CRLqfhJLWb7FDf9WFPLT3aScapy2c1kofHsoMh7jkhyLwy9vF2WPsbnG8ceHJhYK2iqYaJeth6dyJ9z",
+              "outcome": "landed"
+            },
+            {
+              "signature": "3gthscJESojZPEDQUVwfZnWVAhwvFjcM9ZxVbcpYLwU71x65ADLrjVLCQuxDEiN71fDBizHRsyTLiZLZLcq6ogNE",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,no_answer,signed,refused_already_minted"
+        },
+        {
+          "i": 27,
+          "at": "2026-12-07T00:27:50.424Z",
+          "lockNo": "LOCK-20261207-000027",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "3myT5Zg51Rpw2NDcTjzjWzrAsGErVxtU6AKC34yjL4QgDhx4hJs8iQMjogq93R95Tuaqwd5mtDUHmJssKuax3mx1",
+              "outcome": "landed"
+            },
+            {
+              "signature": "5Tj36DXJFAQzZF4PHWKCB8neGf8FiWjeujWj4EYERnChvfin8tXa8V3aD5Gx6ZBzDntdQmxVCiWGqM21aHkhK458",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,no_answer,signed,refused_already_minted"
+        },
+        {
+          "i": 28,
+          "at": "2026-12-07T00:27:58.339Z",
+          "lockNo": "LOCK-20261207-000028",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "44HgvNCntSqaeK5eCpirW6AjTYQJxvVuVxpG4MdN7sNeMmyyZvR21MjdZZMzsiTWhBUJWmQUyY2EGZMkWayvJwjt",
+              "outcome": "landed"
+            },
+            {
+              "signature": "5gK5kAuL1gVoYW9pooLKVh6TMbWMB7gegESGp2DmVjif1NSctQByNMiyyeFNoFDs4w3BmzJNqsGkbKLG9XBkbBJD",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,no_answer,signed,refused_already_minted"
+        },
+        {
+          "i": 29,
+          "at": "2026-12-07T00:28:06.056Z",
+          "lockNo": "LOCK-20261207-000029",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "NowpJeXnsuh4eGmxG5KyVtQhGDdUe5M9XEjiRhk48rLTY6BHqvb8MbMiiEtCJGrANMBsynbgCARP7n4udsJbtKc",
+              "outcome": "landed"
+            },
+            {
+              "signature": "5cbbtpoxK8sCMLofDFLxGsqujAmhk2JPmWyMTTKGC2uNAJZLqv1fSkG4GtWL4DUqg1KU7g9LwXv7TfuZwV43znfn",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,no_answer,signed,refused_already_minted"
+        },
+        {
+          "i": 30,
+          "at": "2026-12-07T00:28:13.702Z",
+          "lockNo": "LOCK-20261207-000030",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "5srD1koBiaup3kNCLjVjQxChVM5qRrprrvZNvxApJs1oimyCx3311jk9AUQUDH5iqZBvZbspzDhMKWGq2irPKLDP",
+              "outcome": "landed"
+            },
+            {
+              "signature": "XWHbdqE5wQH73mewVsR7tM3GaQwtKRbJYL4QfQwhTYYDMsLHzY9HnvmWrA9BxPdi4mAx3MndfK4ACmX6R5k6CJf",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,no_answer,signed,refused_already_minted"
+        }
+      ]
+    },
+    {
+      "setup": "naive-wonju",
+      "fault": "crash0",
+      "trials": 30,
+      "lockedTotal": 30000,
+      "supply": 30000,
+      "overIssuedTrials": 0,
+      "underIssuedTrials": 0,
+      "secondSubmissionReachedChain": 29,
+      "identicalResendTrials": 1,
+      "refusedTx": 29,
+      "refusedReasons": {
+        "LockAlreadyMinted": 29
+      },
+      "unknownTx": 1,
+      "mint": "HLpGzhcqSHTBHMP2czXgi2yeBjXzo6BCVgxudjvXqnSF",
+      "investor": "J1RwtxiW3kUeGYzX5N1furgebf6kkB8BkYDr5dUC7Qk7",
+      "receipts": 30,
+      "supplyMatchesTrials": true,
+      "trialsDetail": [
+        {
+          "i": 1,
+          "at": "2026-12-07T00:28:21.494Z",
+          "lockNo": "LOCK-20261207-000001",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "pGjEPzXYJeXPsjvqWdxhqzVxE1TnQsBKKaSdp1BpTXowJj5a2v927HUdvcoMZru4qrvq8dqM7wiXUtBn77XbkYD",
+              "outcome": "landed"
+            },
+            {
+              "signature": "392MPAaouRD7P2m6tzsA5tqAFWqGbouJvCogtES851yt3yqZ8ieLNn4sGj14hDdQg7MDrpcyVFvTMdTzRHDY1AL2",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 2,
+          "at": "2026-12-07T00:28:27.351Z",
+          "lockNo": "LOCK-20261207-000002",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "4rdtq25xSXWS8C5zZvRnneqE4S19m2FbFu1bPZzdz6K62Jm4xuXWn5Ji5cvXDHtmbNc6tLQeDxgxrRSw9U1aLHzW",
+              "outcome": "landed"
+            },
+            {
+              "signature": "3fTCQTNFUMWkkqy28kBbo8YoK4ShebHkMmcbUvTn7acJAU4yjuzepSQSomEuKycyAUCUPayh8b42e6CZSRCzSA5B",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 3,
+          "at": "2026-12-07T00:28:32.888Z",
+          "lockNo": "LOCK-20261207-000003",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "5FKmkTSR9UyhrHYGJGd1E6BH7pPHz2xZuvhkwweMkMAxNoXRQ48TnENHdm7fHRcFZoHe558UExDpyHQdN2i2rbPm",
+              "outcome": "landed"
+            },
+            {
+              "signature": "55QKbm7jUNNmghBYkdJqnaW9QqEF9QLVw7Jq3iuoA95tAArMdyvu31AYxTNfD5veGSsaXoa9nmgRFzFJf1AoVwen",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 4,
+          "at": "2026-12-07T00:28:38.325Z",
+          "lockNo": "LOCK-20261207-000004",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "5NMsRGd7ffujhKi348bQ9WzNNe4zbU2xccKEJ8Du6CfWvNt4y2quN1EXaH7XUNSEroT7sTCpa1YsL6fAvJ49rdmr",
+              "outcome": "landed"
+            },
+            {
+              "signature": "3cXUDUye23RSg8iLgKBTzyRjGhY2XTYYHKTnYqiVWtXmYT8dKe2q5Bf5Xzd6dEUwp8xU3whwELYofLeKW7mE9Amz",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 5,
+          "at": "2026-12-07T00:28:43.910Z",
+          "lockNo": "LOCK-20261207-000005",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "5yiYGEss2dUAZZWmAV3QHhwwaSojkDAhqqQoSA7FTYqbxbM59JfkJ2qJJNisrJipTUvfnefQL3SzRdopypJ5jBLZ",
+              "outcome": "landed"
+            },
+            {
+              "signature": "2geEwqtHAnqgFTmmajfQ6DWDhSQGZ9fk75qPAbBvQnkqLZ2LXuE8wihWHXPo5J7Ls29U5i2Egg1CPZKPdDf4uyzr",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 6,
+          "at": "2026-12-07T00:28:49.189Z",
+          "lockNo": "LOCK-20261207-000006",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "sbRi9z9K9XnoAXbYCjCRvCviZLyetM4bWbZWVC95Ww4Nr6WS2fBYLjdXAFUYBEY1KegGiVA7XA59adAuv2VbVvm",
+              "outcome": "landed"
+            },
+            {
+              "signature": "VznC3cN5bjLpSVbEqhYMjUuXRmfeHxsbDkXZxEyytqvqWFtGo8Pezo7AqLbVm3m3WwAAY3iEMPwDjaCnj1Lx5th",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 7,
+          "at": "2026-12-07T00:28:54.475Z",
+          "lockNo": "LOCK-20261207-000007",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "4zmB1B1uJE6GMz3kvzbt5ArF2ioyvjaL1TREor8LzfqVTYmRQjK4CkFSGWmejvuYJv2Gw3YT8RSPseAjNNhvMgiR",
+              "outcome": "landed"
+            },
+            {
+              "signature": "31KLhqMBEEsa1R2srjzx7Anyou8wtH3WnMFZKeUQfrtHwyUq2mDppLL1M8J3UMupDW2Pa7RezTZMxxK5N6kg2imT",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 8,
+          "at": "2026-12-07T00:28:59.796Z",
+          "lockNo": "LOCK-20261207-000008",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "3mDaNLLtgMtkghcrTyzUyWmWYGzVoDbTKsg8H1uwN5FUNDXUEqGJu78UpJ7Vocr7WFPBUdriwTJKH1ccnfxdnCyk",
+              "outcome": "landed"
+            },
+            {
+              "signature": "2Apdvpd1Cz3BWmgNuN9oKnsh1jMWn3hKWXcaS1hvSgi6jCahezCQ67BkkqouFykZz3E8nwkThWyrYAeWd8pSRt7M",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 9,
+          "at": "2026-12-07T00:29:04.924Z",
+          "lockNo": "LOCK-20261207-000009",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "p4QNQepyx36nSASZFwjXtryZgYbr6cRHQbcVrc38y4qpKL96EbdvWj2JzYsffZe2pNUUJj8X4yVysPSuU8WrUaq",
+              "outcome": "landed"
+            },
+            {
+              "signature": "NPP6LokKUJEP9XyRJxG8CYjASEEzbzj4LpJEzFMuhhXUoQASnnS8cfp7q791pJy1T41H1NVHEpRGZVtqNWe7HvX",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 10,
+          "at": "2026-12-07T00:29:10.089Z",
+          "lockNo": "LOCK-20261207-000010",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "4nZXtowtiMrr1pt9uhuvpcc6XXoJVHxdLzmAxcomtco53NW8JG2eKDkmJSvtWDYjy7Shgo9miQ2zPY5c89hHNeTp",
+              "outcome": "landed"
+            },
+            {
+              "signature": "3PCVcwJYaU6NtYiYs2kj4gT8Dhg9pKeTmWyzxiEozEicTrEAzXzXT9a3rqQ2qU5WKT8a9kxRA85U8gnUtxQNNwdB",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 11,
+          "at": "2026-12-07T00:29:15.334Z",
+          "lockNo": "LOCK-20261207-000011",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "3Jn4aU5TnTkcSRxheC6ebiqGNPSWrN47BYjr9SyCsDEymYt2MVN185mrJUcMf74a9tTpHP41yrdmqAKniBbbU8sS",
+              "outcome": "landed"
+            },
+            {
+              "signature": "C6fjBypzLnqCNwLYLz4nru8nPoG1MHstKv7DKEZfwWMsF5ytmFx8Sg9F57JGLajzGHyx8TMKBaYh9P8W3ALkQnD",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 12,
+          "at": "2026-12-07T00:29:20.578Z",
+          "lockNo": "LOCK-20261207-000012",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "4i17A9aWE1vPniKVJWGCWVJyobyeVHBYSqU8UKZj3uCgthMWk3q4ZtvWkCYL8FrDD3yVdFECxPCvAycfje38hbPQ",
+              "outcome": "landed"
+            },
+            {
+              "signature": "35Airp6nrginavKqaDEJm66LQmbh1hA4uvuMKjGj2WhpgTd7QMHMDhnyN1dCYrpWq5MXDWsxaxLxreVkTjFTZS3w",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 13,
+          "at": "2026-12-07T00:30:37.640Z",
+          "lockNo": "LOCK-20261207-000013",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "3LiUuYNLVE2bQcqExmfxpemDgrLLBAqVLM6zhRyunyxH7XTgtzUESbgHXhJZGh649hWiTNRRv7tK7KSGBnKX23FL",
+              "outcome": "landed"
+            },
+            {
+              "signature": "3hh11BrUCQqZGpybuSKbAUSAqaWYfAjejEBEPfY2yywosxB8tcmGimAaozid1adYGuRyMA2obW7Wu5C3XqVd6B1R",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 14,
+          "at": "2026-12-07T00:30:43.686Z",
+          "lockNo": "LOCK-20261207-000014",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "4JAEbQU9exMZrbRx3i93KcFR5y23JrexMRFqF4zp3L7sFEGGPpoorfh9wH5TxxjpRQzyA4UtAUL8xTZrSyKgdfbg",
+              "outcome": "landed"
+            },
+            {
+              "signature": "61Gy6z4hyms1ZQUDPbFRWSRPcitAJ2LynQ8pFXHUiz5XdHAiKveQzAfQaFkFwDNNXPQ1bhLp1PukmJHG8EKHB8sc",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 15,
+          "at": "2026-12-07T00:30:49.329Z",
+          "lockNo": "LOCK-20261207-000015",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "3XxbTkHkQcTRfQsFGd9exDe8M4Fy2VFrFk5gFcxfduhGXhP2m2Fb6LLYJD5Chsx9cMy8LckA8R8iJ3fYDhzyb1xh",
+              "outcome": "landed"
+            },
+            {
+              "signature": "5GbRj1v4aH3gzdQz5x2EFaXNUf4mchRSWsf461WdLgkcyK9PKcTLRjkezCzVvQWDLBdXb6Pp38LggHnGD7mHtxBK",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 16,
+          "at": "2026-12-07T00:30:54.742Z",
+          "lockNo": "LOCK-20261207-000016",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "3t2u8R1ZpoDbj5VYykYK6w1BAPEwkaprv5JceQosC4hgKBYp2KBthYQXKAtqKHpurwHXZiGvMQ4dJs5rHgnNMgKg",
+              "outcome": "landed"
+            },
+            {
+              "signature": "2u5PccJQC4vaqGwg2amLoCsusRuhg5z9H9vocLWxcopjVzqFDDZZi8o6LRB4QJ8vthKfzt8oTr56m7g52ZCuQFSm",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 17,
+          "at": "2026-12-07T00:31:00.288Z",
+          "lockNo": "LOCK-20261207-000017",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "CzsP2quicKivg9LTs3nqwKVJxiieRPSzDSwQdLFSXNuVxDoZjQCnW1n4yoNeiUDsb1iJPvW2n7HKMrNG6uLK61R",
+              "outcome": "landed"
+            },
+            {
+              "signature": "xdVzfe7LzkgxUZ75fCazpw1whvPTLKE6sYjp1uZMAK8zig2KUasDD7K8fAGswm8uhebyW8DVgwaAnAUjqFNgpnP",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 18,
+          "at": "2026-12-07T00:31:05.777Z",
+          "lockNo": "LOCK-20261207-000018",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "4B6WhcA6QucSxAZcEvexnQ2U2cLo77jG9GKXeXvEcWik6Ca4bwk2ZiAedyiPyDE7onCEwqqB3789w47S1Z74GVDV",
+              "outcome": "landed"
+            },
+            {
+              "signature": "y5vQn6n7vq82wWuqZaWn6TWVTkNT7wqwWZmWF8KwfLY1ynzg4ooMnbYMujgiMjMLyRuTeT2tJGYWbx5dJTk4dQU",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 19,
+          "at": "2026-12-07T00:31:11.241Z",
+          "lockNo": "LOCK-20261207-000019",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "4hb9syq4mt9y4RpQnncRJKaadRhtVdgJcetsKRxNQoiizZx3vpKKkjqyYkdNiSeTSP3rbLxjXt1B53oMUm2r67QA",
+              "outcome": "landed"
+            },
+            {
+              "signature": "5SkhanivZEfSYAuMVkfJ58d1sVw8UVtJB8g36BHKgQ81fhM4XV8GiGBVmYTp2m4p4EyyJxe1hG2rXtsfaaeHFk54",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 20,
+          "at": "2026-12-07T00:31:16.806Z",
+          "lockNo": "LOCK-20261207-000020",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "5dPKf2pFgyKS7TF5Fb5dNqmMJxsoS1xF2WS6U5ZKhsxP7ZWXR3eLP45uPifo24AFrNJrCvkdeTZGeCknKTqej4dM",
+              "outcome": "landed"
+            },
+            {
+              "signature": "5k1ybzR8bpCdgmyQ6mZr1Gv9s69KRGgZevtQnenm39wMEDYhKTUKKuG1FyTEojeKE3Jrg7VwoCY7JQv7o541uxL1",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 21,
+          "at": "2026-12-07T00:31:22.228Z",
+          "lockNo": "LOCK-20261207-000021",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "3qbAdRiH7bte1XCjUhLDrUeLtRH8GGHpoZTGeuPntTXqJHWy6aosgp3ikAfn87KH8RbWk8AYd7EbowqrGG45wNro",
+              "outcome": "landed"
+            },
+            {
+              "signature": "28vj8vXjANVwQ84QikvinMTSyfs8CquXKEjhzJPa3gRFooNC31aFVwC7kvj68YEVwTayNQhEGNao6GJUnQKoS42P",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 22,
+          "at": "2026-12-07T00:31:27.671Z",
+          "lockNo": "LOCK-20261207-000022",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "4wAntiRzeiGShtGz5xWD6wcmLp7wtCGSzigsxEvmoRKMFGPCoPn5nxhxFHB5rhSGAYPgxiFg2HFUsneztoSxhRZU",
+              "outcome": "landed"
+            },
+            {
+              "signature": "3G72tgd3BYoPfpLepGETyhMfUcTyQWEYQ36vK2fqUu3hRbXgjW85zSYVHnjXwvAbrtcomD1CYWHRcLVurHX3Ncie",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 23,
+          "at": "2026-12-07T00:31:33.093Z",
+          "lockNo": "LOCK-20261207-000023",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "2TGWUfYqKvhjvA24fL6w8WpqjLiYL7Y9BKRS4avzW1Vf8XvSLa95ZCW3wJ9KHBBbhiw7v3pP4B5cXzRG5NMmUbek",
+              "outcome": "landed"
+            },
+            {
+              "signature": "5Cf9nzmLJgYbtQgH1wKHddW71wytdn8Ac78UPvLB6JbGkwuMXvXpbY9RJHeWoS5vUWb9g3fPU16Nd7FRegsbBG8h",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 24,
+          "at": "2026-12-07T00:31:38.410Z",
+          "lockNo": "LOCK-20261207-000024",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "44x8mEv8rnz5XF1KNzdSmdiNkkGk2iLjzxmuQQXXyTeGhSHzWarKYriQ5CDauWoSS8siTqMdtqaHSC2k5ZVYyx61",
+              "outcome": "landed"
+            },
+            {
+              "signature": "4iMvYKG7XFG9fdh5cYzb3pDoB611SC3k6cTG8Y3FQZtPKidmpBe4s6wYbmdtETY7xmLajah1EgN6J6d4iWMN9qeR",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 25,
+          "at": "2026-12-07T00:31:43.885Z",
+          "lockNo": "LOCK-20261207-000025",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "vtYoxfSj5MprPocGJUag18WWtqVWTEwg5EpLcRcbvkpRXLJqan1gJsjYfvQ5J7ybVeyHScoKqw4oPQ8romsW6d2",
+              "outcome": "landed"
+            },
+            {
+              "signature": "HVuEQBN7mreVm4zpW6AgmMd6LfeEjDr9dhk53wYBoVnNLePz5XZpv2xe7Smaw9g3Jbuxgc1rhkmLRRfQW9d1vxR",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 26,
+          "at": "2026-12-07T00:31:49.413Z",
+          "lockNo": "LOCK-20261207-000026",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "4R3846vYbpFCpoJeDAgdt3paF1bmS8pPDKzFudggHbFgucM6kYYgDGthBqqzUFaojvFDzRqwBZ8GM54L4ZYduv6p",
+              "outcome": "landed"
+            },
+            {
+              "signature": "bXMKdzdPH58pHLWvsdbM2xnPgbSZ1rJ6cuA1Ff43NxQNRWcz6Md6XHLErfHy8rA9Ms7DRM1k1TfGiX3yBujyxkp",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 27,
+          "at": "2026-12-07T00:31:54.739Z",
+          "lockNo": "LOCK-20261207-000027",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "2qT7p1AyAmGegzZG7yKJxcRXmUBWb9CG9XLPPJ9Xuf8wKrVymC4jSFRhpksMtBsScRZKz2h1oonF564xrVvHWq1",
+              "outcome": "landed"
+            },
+            {
+              "signature": "5xLamNF3zipv8n6Wpj6EDpTt46SRnMJtwTkRRCL1wjfPuxnyf4xeggrb1ChW5cSwkDqLDDptMVrzfbFaJ96zND9M",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 28,
+          "at": "2026-12-07T00:32:00.264Z",
+          "lockNo": "LOCK-20261207-000028",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "2EYEKgo2kFwfWBoZhucm4cCQZWHrnPioqkQM5Rt5PjxiyepAAHxopFMdNFFz882aLtPxyfpvMsnjRUfcHLB5mAf8",
+              "outcome": "landed"
+            },
+            {
+              "signature": "8NKPeWKWkGCKGeRVLM3UzePZ8J3uGtpUqdacoVGNu1PTKBGf8aY1rxRwuz6kGaVqyeGbbjT4L6XnMyNUTMNjvF4",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 29,
+          "at": "2026-12-07T00:32:05.624Z",
+          "lockNo": "LOCK-20261207-000029",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "TSmijyzRGHEeSeAqkD78Vme63JM46kLFsrwecNZBCGSdStyfq7iUNYpSadCvfWTT7BX2d11KtWtSa5vYDQYx6Nb",
+              "outcome": "landed"
+            },
+            {
+              "signature": "4YQquSL6LJSahFvGE5cjBaBgeBysa2qAWcCAxULhqPRV7QvHEEKeZS5FDQagBYV2skr2xLTGLCvF1vypgfVFPk65",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 30,
+          "at": "2026-12-07T00:34:01.803Z",
+          "lockNo": "LOCK-20261207-000030",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 3,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 0,
+          "unknown": 1,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "3S8teC2s5ohyQK6EYmpCSwuZiAY8NbsupMDJnsWHaWdmJMehcq1jCrwhteBMgViYzge4ShEb7KSC78avqGektq8g",
+              "outcome": "unknown"
+            },
+            {
+              "signature": "28zPeC9ZrQzUCx3q9BGZc5R9BqjbMAzgL5DvaqpxHxbCipvTpE7ddM4iMunhaiwkACEeCCfkDp8RFXq2FdB6gUW1",
+              "outcome": "landed"
+            }
+          ],
+          "events": "signed,killed,signed,signed,done"
+        }
+      ]
+    },
+    {
+      "setup": "naive-wonju",
+      "fault": "crash2s",
+      "trials": 30,
+      "lockedTotal": 30000,
+      "supply": 30000,
+      "overIssuedTrials": 0,
+      "underIssuedTrials": 0,
+      "secondSubmissionReachedChain": 30,
+      "identicalResendTrials": 0,
+      "refusedTx": 30,
+      "refusedReasons": {
+        "LockAlreadyMinted": 30
+      },
+      "unknownTx": 0,
+      "mint": "7pzZHk7mP6YwZfiJxZnh7E2K7CebLzzyxySUH4atRL9e",
+      "investor": "6w9LCpJRmtNFWbkTHKUDcoKQzEqGnR85MJBD5uDu1AJN",
+      "receipts": 30,
+      "supplyMatchesTrials": true,
+      "trialsDetail": [
+        {
+          "i": 1,
+          "at": "2026-12-07T00:34:12.705Z",
+          "lockNo": "LOCK-20261207-000001",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "BmJ3iXFhtmXxRrTvBGBYJqupNX2tPjWn7u8Ep46wt57o7kc5958z9WBfLpKKSNxtYS5f9yXEcnQEChywui2N1Tj",
+              "outcome": "landed"
+            },
+            {
+              "signature": "4V1JZ8t6gQxQyD7FgXqDE8fXVtk31moV459hcbPBhSfeeJ2jdQsmTjgpieQuv3zLAidiyEF1FghD23B8KWSAM5XT",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 2,
+          "at": "2026-12-07T00:34:20.304Z",
+          "lockNo": "LOCK-20261207-000002",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "RFUan3stg9YhkL2c1TVHPz6WJgDQ3j8kRU4m6PrVKj6XtATsx5NtDLdkco9uRv4E4w71361JrF2PEcxfWnoUSmQ",
+              "outcome": "landed"
+            },
+            {
+              "signature": "SeLDRH3M2HHYhE62uczTnB2UgtovbCiicNGT6qhAG86NnRauQcTLKwDqvUrzR9gBhRW5jmwKckHfqBq9Ne2Keey",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 3,
+          "at": "2026-12-07T00:34:27.696Z",
+          "lockNo": "LOCK-20261207-000003",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "22iBgfpza1YxuwAtuLknR4X1FEmCKwcs8jmW21ZSMBJFDXCwxb87D1mxieWmi25r7aSG95R1gFHsX75pg8xTEqP7",
+              "outcome": "landed"
+            },
+            {
+              "signature": "3NajoXE14UweBxGvRhmEYAq8SLEdB6FM7fk4UcMGnKfUQHhZUUNcxm8c7VMC5MBFs2x18PwjyQsQW3RFwGjS29KR",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 4,
+          "at": "2026-12-07T00:34:35.031Z",
+          "lockNo": "LOCK-20261207-000004",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "4JHYFbufQLiaQwMk8wWDMeWP8shnUDiywTWhfSPYXnP761abRVmfPAsbNwZkf8pb3hfowFwUNzFQ8VWD1Px3PMD9",
+              "outcome": "landed"
+            },
+            {
+              "signature": "2YPPeaFTLzY8qvLzYxLqCw6abj4DZJc12RVyqAkaMnPDpTZLtXMYwQ2Ej2TywXszTQU3o1oeYG2yPQZ3px8tZRSr",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 5,
+          "at": "2026-12-07T00:34:42.565Z",
+          "lockNo": "LOCK-20261207-000005",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "2JqGXHe1HTXitzDHZFLXnuXANEAYfegGiwp6fYUS9a2KDy5GCWXyTssiC1iYX3pZ5fRFvkZkoHNZfSsCWhotqAuB",
+              "outcome": "landed"
+            },
+            {
+              "signature": "3R3fz1rR1N9ub2bufgnVWMBDFJL38uRnr25poSjroQwe5h42XEYvvoJhvTo1Rw9jvehcsWQkAqwgaCezoNEof3CP",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 6,
+          "at": "2026-12-07T00:34:49.855Z",
+          "lockNo": "LOCK-20261207-000006",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "34n6cjAqW4H6piuqddgFoFzWN9GhKEAqTY8QB5UiNwFVi7KDWZySiyznPn63nnz8ha4sbwe4quAigVaQzDPqiznb",
+              "outcome": "landed"
+            },
+            {
+              "signature": "5JfwQePKLqWPZbsGEY2VpKUVrtS7wjFuqCTc79sC52FXCGpEkBSJLoZFbd4BCb1L98o8RjMxb7kTcJKXX7DQzpTi",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 7,
+          "at": "2026-12-07T00:34:57.244Z",
+          "lockNo": "LOCK-20261207-000007",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "5JYjkHgCXhe9dT2SstRungsC4bfeMMwYMiUQ7dUhrLP1HmUgzqDdNf28ftd5DYbsKfQPdBtt6WBj4voJJoYtzmZb",
+              "outcome": "landed"
+            },
+            {
+              "signature": "2rMYUJMdjHYkdSPuw9eVDvJD2njTem7mzkdZR118EH1Q8Bh63mci14DGSVeSrYEQFCCw9MWsEF1UJoftdf3Vj7KF",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 8,
+          "at": "2026-12-07T00:35:04.542Z",
+          "lockNo": "LOCK-20261207-000008",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "27FouMWxjkf34Wv5keNPcdyQwVmpEgK32ZM7cw5BpawAoni27TGrFtczZZppFDudwiFWecdVN3FTtBvkVP4NxC1m",
+              "outcome": "landed"
+            },
+            {
+              "signature": "3y98vhwot78zN2fb8VwNQaeGgzfc2yPe3LKqdfaa4e4WhRXMp7jKsF9hz39WSZ9UNKYQrcksdKPoi7P2qX66gYtR",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 9,
+          "at": "2026-12-07T00:35:11.925Z",
+          "lockNo": "LOCK-20261207-000009",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "5LT4XsKVQHxGwMQRcLQkhXnnuLq3LPyDmX6uZKSoEge6SS83QRcgYWq4iVLVY6GYrns2xGjMCDfsyZXDxLHuWjK5",
+              "outcome": "landed"
+            },
+            {
+              "signature": "4vCP8GroTVBcAEpTTeu9T4jeRTqpXY5owoCEZ5VyCGonCV8TdoFrpauPddFokk9qsd4Wie3Q5xn8ACgRRVzAhDuc",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 10,
+          "at": "2026-12-07T00:35:19.235Z",
+          "lockNo": "LOCK-20261207-000010",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "YfboDKknUXuVj6VC1vjtXP8fphQD8isH8bSE6VY9b5Ys6otskdZEVL6w6hfPsyvvwXqYg65Tao6mB2N4tQB7aYm",
+              "outcome": "landed"
+            },
+            {
+              "signature": "NC6DXX9REY3cb7z8tDoFYz8bNZZrfRomPmezQzjAmgFVsjPXowXWm2H3ZWnCHJPakp3ZLZKhZDVgRPry8YrQu5C",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 11,
+          "at": "2026-12-07T00:35:26.569Z",
+          "lockNo": "LOCK-20261207-000011",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "4pBN4FiCMxqSBfDFru1iA6KF2kPzBDV7gDYcfWJwwAkJ5mGK5mo1rfhLndB5HMMJdpVwrbw8p7dNHepM8j5j1ruw",
+              "outcome": "landed"
+            },
+            {
+              "signature": "i4WwzJV2tBkbZbJm9Y1b6JdGWG3iP38SEUD9gbqk2hauLowMRtXpLfftfZcWx8s6vYJZGZMZnFU4HXFtgyZct1b",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 12,
+          "at": "2026-12-07T00:35:33.944Z",
+          "lockNo": "LOCK-20261207-000012",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "5DM6Co8q2tXWoWZuBSZrvXb24g3aNa3JfwJ6NEf75EhHSJQ5ZbDscZkptQfskXPxSfPZwmgSq2TEf8iJwu5RT3jj",
+              "outcome": "landed"
+            },
+            {
+              "signature": "5ZrFho22fAWxNRZpVHgEcZBCrRsU16UTbXaYQ44Tfcd7nh6PTMMfoZ9eoduQY9SV3EXKpfyTkuPzh8ekZPZAhJ6y",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 13,
+          "at": "2026-12-07T00:35:41.297Z",
+          "lockNo": "LOCK-20261207-000013",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "3tGgabNoaEiGvc1t4ZGMfPqSvsc8Px4aKRCH5ysPyZShtC8qkzF9FtzCmoXAKX2jZTge2KeaNHHEa4w4Draq1Pci",
+              "outcome": "landed"
+            },
+            {
+              "signature": "HZa1bca3RoP1TRvD5cg1o6uQj5ukiMiBHYBF5kssTyjyNHeh4PzsCE3mBcZz8fPwruk9SDS9VgqNU92Nag1jM3D",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 14,
+          "at": "2026-12-07T00:35:48.595Z",
+          "lockNo": "LOCK-20261207-000014",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "nRuq7AvzAe6JDBmQf952pY9Uz4sqh8FYH8gRuvoJNw4th7BeBjGK93w8k2P5fP8PaA9V4GRYhQMbUa1pebiXgwG",
+              "outcome": "landed"
+            },
+            {
+              "signature": "3EfUubUaVAPvXynjT3uDsRQJ1KhvjRbkz8QnrNPgKGLtEgSUc6VdtokfhCsGunMx2k3hTiDn5zUm7zs5YpCopr4e",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 15,
+          "at": "2026-12-07T00:35:56.259Z",
+          "lockNo": "LOCK-20261207-000015",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "2Hh8DunzQbki5iacEn63tj1ons73WxRehyXXNHNpYKDJum2BGL7phXPrFCcCYFN8nbNuD8obvSFjYhbS4bXQwLMz",
+              "outcome": "landed"
+            },
+            {
+              "signature": "5YFP8rwNK4qa5q3BUsu5C6NN7jk8ZWkSpD43rAa2M9tZDXWd4GS97GAmxkL1dQZyowJeYUN8frZN8n9bjBvTTqcF",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 16,
+          "at": "2026-12-07T00:36:03.600Z",
+          "lockNo": "LOCK-20261207-000016",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "ApArrSJjvid9a1SS7LHNSmETkFTpKUJDoveupYPkBdrpzea7gJW9QDztw4PocRep2HjZhRLka3epJFHa8u4VavG",
+              "outcome": "landed"
+            },
+            {
+              "signature": "4Nh9XhgLmcMAraddZcPYFezdJ5iAR5GNGns6kV4pu6FWXGP2GWdvyhXU1dMUJUeK1pDQuJyR8P8K3c6B4r1Aub4b",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 17,
+          "at": "2026-12-07T00:36:10.913Z",
+          "lockNo": "LOCK-20261207-000017",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "32nBHtC5Lhe853j45aMMcLe9TRvgPd3unhzaT1gXhmDW7gqDjFT3JHbs1Hc8v6Y7g4mCAabASt3YwXWkeuF4j3D3",
+              "outcome": "landed"
+            },
+            {
+              "signature": "q1oCGTY1icNxWFChHg5N4cu43RoTM7tbPpPMDWxidB6LMhfnu1G5jVNuPhFCqeAzhYwXoTy9JV1uL8xQgiG1fuX",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 18,
+          "at": "2026-12-07T00:36:18.262Z",
+          "lockNo": "LOCK-20261207-000018",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "3NCn8rzD9yoqXj2UCCWxJhwcNPnJp3F7dbChPfjem3LzzJsHHqGK8Em4zqDLq7xk12DUEVzQmTLxsLVQK6qDuyzS",
+              "outcome": "landed"
+            },
+            {
+              "signature": "4eqiV9E7wMhFhDpTwewNpNJejiWV4Tc9dL6YHsdjuk4Vh4ZXEsyrWaik2r8XmG5SUs9Jv1Ad5op9v9UPSNSEdnJ9",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 19,
+          "at": "2026-12-07T00:36:25.627Z",
+          "lockNo": "LOCK-20261207-000019",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "rSd9jwzZvo45xp5RTAiiwFrPi12JVSrFNyW9yZXS6GwcEWt5pKbphJqhG8crR2nu47LvzgmVCVBYrLwnTshXPeZ",
+              "outcome": "landed"
+            },
+            {
+              "signature": "jqUNimab5MAx5k8sfBaNuVTTNS9ic1WaTkHt2LdcmHR45P7YSCL4Jg1xbdWKS3wRfLgp4cncd9i9Dtt66LtEXcD",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 20,
+          "at": "2026-12-07T00:36:32.907Z",
+          "lockNo": "LOCK-20261207-000020",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "1apPaUPU23WJpVt8WReSC4CtYf4Qfmn9tkbzD5QRWjkQ1ziq9fYmWK46TcnnUhSJtNeUZhaFoNzW69zo8H2su1X",
+              "outcome": "landed"
+            },
+            {
+              "signature": "5nJjLo3rTpFgzE6zTTg1KE8WJDg1h9M6PWaREU6bM2MrDeAyxJpPg5v9sqqekWuWfjbKVmKofNzgtDJU65e2rru3",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 21,
+          "at": "2026-12-07T00:36:40.289Z",
+          "lockNo": "LOCK-20261207-000021",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "vniWy9byUDYvFijp1rHMEYA7d9mKB1Lcj7xEzPZPidScvwNkrWqyFXxGZYUfxeMe2BRkKTYKc1u1RSieTmkYCx4",
+              "outcome": "landed"
+            },
+            {
+              "signature": "Q9XnKkb6ofsctRq5hZoMZaKdPSAJNTifqFFfwpmzyZWHHwhRChcKxjwEpCjri2JHQJ1vVZuS3se9h1yvUwkTn9W",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 22,
+          "at": "2026-12-07T00:36:47.800Z",
+          "lockNo": "LOCK-20261207-000022",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "Pj8D4R4hiEr36avQBSV1Gbms5DAJEAs6Qf6UWR5wkUNv2heF7HXYy7wKnbFJbbL4t439E5XLxinz2jEnd9BNuFg",
+              "outcome": "landed"
+            },
+            {
+              "signature": "5BjBEv5dGWv3nBGmJbvk2az4Erb8DD3dLJhTAgb6AwoLL5KMijx17UmrLxT7deh2phAtQb7pEJSwZyJNBW1WhN4F",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 23,
+          "at": "2026-12-07T00:36:55.287Z",
+          "lockNo": "LOCK-20261207-000023",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "67Ff5Ec2nTwcF14JAPYgikqzD6sRMFeMemhcMrExUF5bByoHG2cgESArNJKT7s6GUR2AQ9seawrjHceRCS1ZBMgG",
+              "outcome": "landed"
+            },
+            {
+              "signature": "2Mk93ow9fCgEJEAjZBDECziU541hhvUPyHtE6UFTezVZyHGfVkDn6b2hxTnBb1jwg144vCJgdwx9jrEqm2kunABX",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 24,
+          "at": "2026-12-07T00:37:02.716Z",
+          "lockNo": "LOCK-20261207-000024",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "4otn2ruBPdnEHYRE3umKot1XmewqsLhhfpRnkGNxzitmC8mRsrjVZrFXbaHxhMfd1tsn5t2hqAA8sMWvcVZfRtAx",
+              "outcome": "landed"
+            },
+            {
+              "signature": "46nYtFERNnsJKDt4V59H6TPc68Yt5AGKBax11Z6CJ4sUu7zsNy8ugEGbBaacUQsF7TNLZyYh6pTbgU58PnezAS1q",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 25,
+          "at": "2026-12-07T00:37:10.317Z",
+          "lockNo": "LOCK-20261207-000025",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "5UuwfevJj36uVb9q9kz7n8Udx9GVgXLbmtiyhbvnn3Ux14ZooP6G355tPEVkn6PuD6WBXBcX35jGPRrN7ps4Cf8z",
+              "outcome": "landed"
+            },
+            {
+              "signature": "21XHzL6Jhdq5FFUkyFNoBi7aLkea61igByhsLVHD5TLtWXCdb1GYG7bnF2xavs5iNUSohHD389NxUtQiynkqJM2y",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 26,
+          "at": "2026-12-07T00:37:17.673Z",
+          "lockNo": "LOCK-20261207-000026",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "2ff87ZNCFpXnZSLNZA2zYoiCPTAuLnvvb6rwAhGsy4tssPv5ALpWuoRE6F9EvgWtbXeMsBALNc5xnznJ5XV65PcR",
+              "outcome": "landed"
+            },
+            {
+              "signature": "XhuvcjaVvemmEew8uQUteAFu5kXfUWK4UKaRTLYtZXCgtKSyyCX1KY3Dn9yYcTe9732QGgqqoNZi49GF9oKErAn",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 27,
+          "at": "2026-12-07T00:37:25.000Z",
+          "lockNo": "LOCK-20261207-000027",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "28ZsHaww51rejK5NrjWeh8phhcSFf3t7N5QFhHBovCcWmJuUC9wpPNJqRzgeMd8vzU4X1gh3Jrqwyzzyka4MoSwz",
+              "outcome": "landed"
+            },
+            {
+              "signature": "5U8VVrFBXxAy1E8Nxm8Fyft6uH9zAGqNWKawDL522VNeKkftbZsqwG9rLwBGBLPgknNxqRDPtAgd9hyHHn4cYi5n",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 28,
+          "at": "2026-12-07T00:37:32.462Z",
+          "lockNo": "LOCK-20261207-000028",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "53JmrD1piy6xtSKCPX5PupcjFnMxD4iCun57Czczy19L2EYYG1hGBEsRAhyF2JyyHf3Z8MEvt3hhJbTYmUSXh7Ck",
+              "outcome": "landed"
+            },
+            {
+              "signature": "dYFkuPraGEa7dZqBfLUJz1NxaGS3jw84veoEHe9Pe1wKRbcyrZiC7oNqvQdjFacCi2DBgHZ9c2qgP7NH9z93hXn",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 29,
+          "at": "2026-12-07T00:37:39.874Z",
+          "lockNo": "LOCK-20261207-000029",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "2MmPPJKZiBN2oBUu6du9u9zJ8gaVUTUiy6wvv5KxheuhoK3tYrutTS5NKbtgbD1PFkreqXTZf3Z1LqLt37uvjgp3",
+              "outcome": "landed"
+            },
+            {
+              "signature": "3M9QfG2sDYjJSYJ567Pw9qMJwwKY6rQB7jmh46dusKzh6NaoohxSK81zavymj7hTfdxdvQyJUZpiQyRnmNtjJuZM",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        },
+        {
+          "i": 30,
+          "at": "2026-12-07T00:37:47.258Z",
+          "lockNo": "LOCK-20261207-000030",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": true,
+          "signatures": [
+            {
+              "signature": "55wyhWd81ZwUqBeKHoifrg145G9RFmhCkWrMqTLSxkhmz6955zdzjF7psZDoA58kkZge2zt53MA8gY7csyR3UX3A",
+              "outcome": "landed"
+            },
+            {
+              "signature": "32d15vHYtoc32GcqimdycvTVRkGqb3PwhnaJhGLbgPseY8NhZEGBHQrHMCQZUg5BYJkPhF4wbps3NFwWgoDnd85s",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,killed,signed,refused_already_minted"
+        }
+      ]
+    },
+    {
+      "setup": "naive-wonju",
+      "fault": "standby2s",
+      "trials": 30,
+      "lockedTotal": 30000,
+      "supply": 30000,
+      "overIssuedTrials": 0,
+      "underIssuedTrials": 0,
+      "secondSubmissionReachedChain": 30,
+      "identicalResendTrials": 0,
+      "refusedTx": 30,
+      "refusedReasons": {
+        "LockAlreadyMinted": 30
+      },
+      "unknownTx": 0,
+      "mint": "HwXLZWrWQhfvvHX8fBUfmZztNLvcnhvT3FQBx9yR5t2R",
+      "investor": "FadHATWPeoPUF2E7F23md2Yjj1314h5zyXjgy4ZDrTjd",
+      "receipts": 30,
+      "supplyMatchesTrials": true,
+      "trialsDetail": [
+        {
+          "i": 1,
+          "at": "2026-12-07T00:37:56.015Z",
+          "lockNo": "LOCK-20261207-000001",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "4sV9cyjxpoVZtGXxyonKqN3jgKGAYvzhYP36Y9yxWBzfJF5vio6z8Tn7Ns5WsuEnFRujA9S7tM5U8UZYPpU5UanW",
+              "outcome": "landed"
+            },
+            {
+              "signature": "3bbnax4M2x6WatRbLvT1ik67XnG3W5oxeLYpMAriDcdvNy2Z4bNwEZYYWK5Q143iXSbvmoybeUR75BKDTQVVqh9Q",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,done,signed,refused_already_minted"
+        },
+        {
+          "i": 2,
+          "at": "2026-12-07T00:38:02.711Z",
+          "lockNo": "LOCK-20261207-000002",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "36zwxr4NaXkqs6jXM6AioaKqEHBjQpBci5PnDodYpcgHJbG2f4fWyr11afMBf1bMEUEp7eJJ7fE96kxP84jbc2X1",
+              "outcome": "landed"
+            },
+            {
+              "signature": "25Xde4bwwGqwVjtAQakwG9a2sNv198Bod8B6HGvGbcxQu9C7on7JZj5i4TFQerSJZpS5x1wKVdXQNueRazjY9dWq",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,done,signed,refused_already_minted"
+        },
+        {
+          "i": 3,
+          "at": "2026-12-07T00:38:09.489Z",
+          "lockNo": "LOCK-20261207-000003",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "4qzpqapYzKgxz8MBq4Bqvpiu7JEG95iMgAPwrwgw5vQi7N1Cs86f4zqqbkNJMvVibf8HUXk85GhsasbVDGd1GL2",
+              "outcome": "landed"
+            },
+            {
+              "signature": "5cr3g1PGhRnhhtfSUNHznbymRkvXfoKbAoKzUZecS9yNq1Dm87jbAeb2G5NwA4gCyHKVPrbB6mvvr6hTwzySGtHQ",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,done,signed,refused_already_minted"
+        },
+        {
+          "i": 4,
+          "at": "2026-12-07T00:38:16.229Z",
+          "lockNo": "LOCK-20261207-000004",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "3cXP8uqiKuSZZQQ6KFZtyHoC5VoN2YGaMV1JRYmpTuEhYGHAwKMyXqjcqMkxBNYidBgmG9wgzEaNQUFJWXip7ovC",
+              "outcome": "landed"
+            },
+            {
+              "signature": "3ChLqNw4jGZX6KGUCSUhLLwfLB3xV1U7JnDysyQRoxJK5G79NMZ4exXfyxFEfbjETC4b8pBHRntoUHhAMu8bg9QX",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,done,signed,refused_already_minted"
+        },
+        {
+          "i": 5,
+          "at": "2026-12-07T00:38:23.017Z",
+          "lockNo": "LOCK-20261207-000005",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "52HYfjXPJqeF4bpaoJekm38BuDdfFEAEKgJGML3JC6Bs67qaBJEG2B347ygWMG2FfzNS3TmqbNoQuoJvcNB7z8pQ",
+              "outcome": "landed"
+            },
+            {
+              "signature": "2Cvxu5hZoSAwK7R1Qsitair62D1tZbCBcxT8JJZH1LVHoXLxs5VUv4atJmh21uWXFCKfZwCutJhXpgHyyWRUrEez",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,done,signed,refused_already_minted"
+        },
+        {
+          "i": 6,
+          "at": "2026-12-07T00:38:29.778Z",
+          "lockNo": "LOCK-20261207-000006",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "5BxDSPvYXaFHGqEsuL7iMmByZmB8NKzYDnKGmvrBdAz48zpQtS8tuSSAvDYXf18V1BgFH1nQNeBW3z4X525j4s1f",
+              "outcome": "landed"
+            },
+            {
+              "signature": "2UMv7FdHFyZg6br91fRSkpyj4u83e4RvLKa63DXyL1DNrhBXNcTZHiTHxk2ka8od2QndCvjsQrRTua8qVpyZvxKs",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,done,signed,refused_already_minted"
+        },
+        {
+          "i": 7,
+          "at": "2026-12-07T00:38:36.538Z",
+          "lockNo": "LOCK-20261207-000007",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "hf4MJwoVZ27d43skwfpDt4FbX5H8mui1CfPEf7LmJLVVi1Ci9SnGpZgDQ6BtPZJRmdKX7fwyrAaVtCKyu6iarwM",
+              "outcome": "landed"
+            },
+            {
+              "signature": "Tq4r7coCLpbmcfJC72aqUqAHq4dKsEDtxNXgQXzHPaEHkSjCAAHewL7FSjz89i8v2vXxc1FdtjMA1W38XsXufo9",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,done,signed,refused_already_minted"
+        },
+        {
+          "i": 8,
+          "at": "2026-12-07T00:38:43.278Z",
+          "lockNo": "LOCK-20261207-000008",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "3w4k2r8oWXc9gsDfno5zNVEZ9JuhmmtCyy8pQEcMumTkruAsbp81G3mcz9frm7CiMoyD5w9ru2ciScFrSynPmhRT",
+              "outcome": "landed"
+            },
+            {
+              "signature": "2meCFL2k3QzW3NosU2xwXvAkv1XtQz7P11Gthd3pZHq1Zqe2fReZS7uSFk2PMqA4ptiRhYHDmZkiz8YgD9s9BW3r",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,done,signed,refused_already_minted"
+        },
+        {
+          "i": 9,
+          "at": "2026-12-07T00:38:50.036Z",
+          "lockNo": "LOCK-20261207-000009",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "5nEPrU3y4bE7SUEYKtbsZpdSHaN5qGrLg6QdXaKimZ8KYBB4kyQZiGQnz6XBgcTxudXPjbwhfj4wHAApVDwN6uXR",
+              "outcome": "landed"
+            },
+            {
+              "signature": "5cDkHqX5p2aXCrpsmH6CDXhzagcLhpRMZvxePmzVGoN8vYb9GRjk766jDth1yGZCTr9D6WsrtTNAkDemUbZiUSMm",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,done,signed,refused_already_minted"
+        },
+        {
+          "i": 10,
+          "at": "2026-12-07T00:38:56.798Z",
+          "lockNo": "LOCK-20261207-000010",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "3WxPj8vyq1yFVUb7rQMQwFuvsPkC5r9aF5hcnzTDoWj8f8byDS9GP3oYEnYnXkvzEFN9g8GGBPAmQcYJZp7wh7qx",
+              "outcome": "landed"
+            },
+            {
+              "signature": "4wXhsWoV5ijrasciJk3r9SPKYZD3tDLxmMFqymGCDYL1J5EzcJDvc1d3tejxEhM3bYpDLviZvhGxzUX9ddpVCxVS",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,done,signed,refused_already_minted"
+        },
+        {
+          "i": 11,
+          "at": "2026-12-07T00:39:03.543Z",
+          "lockNo": "LOCK-20261207-000011",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "2G42ZFcFpDh69mMGiC9uwoyFfZATUqtjV8NWivro5mJ9aorEHv6jANSpwocALewCQGQs6e9rzCLV9QHTVgSHKrTN",
+              "outcome": "landed"
+            },
+            {
+              "signature": "5wWXuWPpFes7kMoZj8Qm66sgWBnSox3emTZVA7tsHZyYnXQ9j1YyF6p7m5N4zPGC4cWHNTVMgxPMXxFHfjMamQkU",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,done,signed,refused_already_minted"
+        },
+        {
+          "i": 12,
+          "at": "2026-12-07T00:39:10.295Z",
+          "lockNo": "LOCK-20261207-000012",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "2M2uwKNvVVLj8sb4vXjgUuosxCbBSrXMv8QeEuNkz9GL4E4uhcRoG81ifp197AMK5mtK224r3131o2GNk9a7jW9D",
+              "outcome": "landed"
+            },
+            {
+              "signature": "442TQtUwXymnziig74jLAn7q8RauiciLXdfwPTco6nvq3WhBDu84UJutPKqYx83is4NUXtfLiCtXHCQwWBpaSNfX",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,done,signed,refused_already_minted"
+        },
+        {
+          "i": 13,
+          "at": "2026-12-07T00:39:17.058Z",
+          "lockNo": "LOCK-20261207-000013",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "4KcVoLoVjZgdxsHGZyKJBJdRuhKmWpPXA9Y1WxYyqY1KEDnVb2VxBdXdCp6uJoTmKn9jXs3BBkATk6qmRbCtwASM",
+              "outcome": "landed"
+            },
+            {
+              "signature": "4UgS8iKVyUpkARjTj5PoC3KwDnD1XFyQ6xgmYNXxzaoL2E5N1wg8mQvRixrXth6smJx7MersuexywbQrBnudsk1e",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,done,signed,refused_already_minted"
+        },
+        {
+          "i": 14,
+          "at": "2026-12-07T00:39:24.287Z",
+          "lockNo": "LOCK-20261207-000014",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "2tpdUzThzj1jGDBXa7Fts17dAYn6Xu53ZFsAfU1zigWMsjztcAzpC46KvkaNHKVt4tY1cHsF6dWv8UPb6755K7os",
+              "outcome": "landed"
+            },
+            {
+              "signature": "4BdCAHD8fH6hy2q6bjYJ3YfXn4dsyoVNEruhvUZCc4AgzTUSY8WTdqp1ynzokZYxEcHPEZGDR7iiYycze46iMoea",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,done,signed,refused_already_minted"
+        },
+        {
+          "i": 15,
+          "at": "2026-12-07T00:39:31.057Z",
+          "lockNo": "LOCK-20261207-000015",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "Nx1NGhLk5YXa6uEYj2yNH1HGdxg977oSNXaemtMLc7MEdPff9chvi7A7S4RamVPwBspfPqM36Azhbib51tho8Bv",
+              "outcome": "landed"
+            },
+            {
+              "signature": "55iGTFb7qgtYpihTxZRSXVHwdDxBwcFynsaY5KjGyFbEqhkF2sKa6gUSXB1QxBKDJhZFJHAPB1SBYdTvefNhEVR5",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,done,signed,refused_already_minted"
+        },
+        {
+          "i": 16,
+          "at": "2026-12-07T00:39:37.805Z",
+          "lockNo": "LOCK-20261207-000016",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "3rmjQS2yf54f1GPAiCmigYEeMzLVh4vm9hkkXqmhpaHm8MFGJaXCxkBn62ta8hM9XDi8SBpUNsXyEPFzqq4gUmdo",
+              "outcome": "landed"
+            },
+            {
+              "signature": "59sH1rjMxePLEmJwUUbyQsMw3CybDRuxSShz788wEHk7AKbWpaQg5U8EsW6zMYnJvTgZ9UPGzn9ntxVgbaK2BzDq",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,done,signed,refused_already_minted"
+        },
+        {
+          "i": 17,
+          "at": "2026-12-07T00:39:44.806Z",
+          "lockNo": "LOCK-20261207-000017",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "5b1k6h8cWDN5Hr1CDYx4XrU2q29Wym9ZfvZZFD6yLD5yF5TXLznFk2UnF8nJr7KvhqSSW57cKznGEdrTV1TpT8yR",
+              "outcome": "landed"
+            },
+            {
+              "signature": "gA2c5F3b4yiygG6zxq7kbasNguBEZWSEBHHf4Gnw1Yybcetd3Cs9Pbdjpw616BmoBhhCHgMmJXQzew4qWFmiG4S",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,done,signed,refused_already_minted"
+        },
+        {
+          "i": 18,
+          "at": "2026-12-07T00:39:51.537Z",
+          "lockNo": "LOCK-20261207-000018",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "3mu9U2P9cekcwDRWkky2r8Nk2SQQ3B1XX7squk2ACTCer4exauNW67dqWyGg34W9zvgFe6zkP1EuW1xzY91V6idP",
+              "outcome": "landed"
+            },
+            {
+              "signature": "yDYEN7sCohpgTGcmKUM9BLWTmHVq6Zy5jLA9uwZW4hxcCuh1CzHtTiAmZd5FXtessBW6PkCgsatdCYgERKYWRR5",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,done,signed,refused_already_minted"
+        },
+        {
+          "i": 19,
+          "at": "2026-12-07T00:39:58.337Z",
+          "lockNo": "LOCK-20261207-000019",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "5zS978Qd5xdTUDbcN3peQoKiYkVA7LVjMpt13QEnUruYnwJbxboBwJP1vATSPuxS9wAiVcraRXgniJyhhpyxQHgk",
+              "outcome": "landed"
+            },
+            {
+              "signature": "3E25kXcPEpDsFbmmbdib29kaUQPRKvE1TFHx9m2QBhUKifsYV9XZMYMWFuAJmVT8XemUvuDSRXosZbeHrXHo3E18",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,done,signed,refused_already_minted"
+        },
+        {
+          "i": 20,
+          "at": "2026-12-07T00:40:05.048Z",
+          "lockNo": "LOCK-20261207-000020",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "osE3iTFVBPEztaHoNLGdz3rFDsZA6rBXDWtQpTbEoBNjMvUJFetmxAaEEj773VjsrYWSYAVLZjE6MdLYkJ5mMAg",
+              "outcome": "landed"
+            },
+            {
+              "signature": "cMAMTXBL1yq9AbyUrsoYHHfWzDm1ZrWXckXrybzscYL2rquuEcShHywUd9GJ5nuNm2pfdH3tfACXW6MqUSmxLp2",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,done,signed,refused_already_minted"
+        },
+        {
+          "i": 21,
+          "at": "2026-12-07T00:40:11.897Z",
+          "lockNo": "LOCK-20261207-000021",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "2Dgf2JNzA1KwPY1cLgoLvFCmzQgECp1NPaexxUYEAxKdCW1U1uBs5e5M91Q4RdRdmyk6nyoNm98z4HFReNrSreAu",
+              "outcome": "landed"
+            },
+            {
+              "signature": "62cwRgf53Qod2Wi4U2adAkk3WwiTExuMbMesTVsVZLG1pS49iES9x91mzAcuipWnUsCrWZ6krcfETE6vW1ZCk53W",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,done,signed,refused_already_minted"
+        },
+        {
+          "i": 22,
+          "at": "2026-12-07T00:40:18.689Z",
+          "lockNo": "LOCK-20261207-000022",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "5KziFJ4K2ez2BLMjTrwh53DfYJa3zVpXvQPdRB58gFcuLmJp26vovBdfmp8RDTQBSFwRkM6A1hV8z1erkQ2N7D6G",
+              "outcome": "landed"
+            },
+            {
+              "signature": "52w8dWdwbv53txjaPmv6vXkX6oX4ZVb1SZdv9Hwf2bE4CfbzUPSB1etWwgJspkge5jwyBZLL2wqV3H3HVVExRVMz",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,done,signed,refused_already_minted"
+        },
+        {
+          "i": 23,
+          "at": "2026-12-07T00:40:25.506Z",
+          "lockNo": "LOCK-20261207-000023",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "4Gp6K7g2U9kGMqpMGgHfKw9XdkmN28Rpb7wCUXRfxEBgkf2MtykNJ5WsPMLGHu8CFTTk6z9PhnPVdkJcm735PNf5",
+              "outcome": "landed"
+            },
+            {
+              "signature": "4bL6SXCWV3dArFwqBYxpLYhFWRaEKBEuc1oZiKfSRqznspjTaRDYmgUr3MM4Cj5xWWsV5JKB51WPj3GzXPhmRiFP",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,done,signed,refused_already_minted"
+        },
+        {
+          "i": 24,
+          "at": "2026-12-07T00:40:32.255Z",
+          "lockNo": "LOCK-20261207-000024",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "5B6zFLy3qmgfpbqhiucBwrWqy1gvZ5gLvsNAHmsrZ9hNpQnqdLXRsTYkvqd5eT58xNpTo1Dvogop8GLLNjJV1iyr",
+              "outcome": "landed"
+            },
+            {
+              "signature": "5jYmXNqV5W1EwFn6FiaxDDRUZ5KrNXjcQhAxxHTLBbv52hBUMuZWqVzz2K1rTQWV5SJU48h5LQUdMSMjsqMXYXjK",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,done,signed,refused_already_minted"
+        },
+        {
+          "i": 25,
+          "at": "2026-12-07T00:40:39.214Z",
+          "lockNo": "LOCK-20261207-000025",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "4mLmLc3xX8G4rgsR5o1JVUqw1DRVSfa7PafKUHj6xZ7SGZgerGi4mJK5vexBWG52JzhTHLUmJyawJ3NBVrJD45b",
+              "outcome": "landed"
+            },
+            {
+              "signature": "56NjDCbEyDmNawMLKYrMXSGWGCyYrfgw8593wFzCn7koBgk3LCf5TNBnPjutQv1yDvJv9koMgdXB5M61Bt4jeNcV",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,done,signed,refused_already_minted"
+        },
+        {
+          "i": 26,
+          "at": "2026-12-07T00:40:46.016Z",
+          "lockNo": "LOCK-20261207-000026",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "W5FiKH1uXVStujuK9p5P84zefsM6XarQsw8XWm4Ynr1jBFWwqCUabCQrttNWKsZasF4aTmpYenSQK8ihB1ZWRMY",
+              "outcome": "landed"
+            },
+            {
+              "signature": "4XFAUsqAecvNXQPBCsWAJzsCvgvdy57ms9C9Y9EjjzpkZd95DSHU84BhPJCEGx9L8ZJLQqCC8Z2J23TzKZtXWgnB",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,done,signed,refused_already_minted"
+        },
+        {
+          "i": 27,
+          "at": "2026-12-07T00:40:52.869Z",
+          "lockNo": "LOCK-20261207-000027",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "55sw1gSLjPA6qP7HkCScbTUZV8KFAykhWMGMjvwLCuhvBMuJ8vj2oHHNABMRQXQiYdhsrVUJdkbja3rPL2bZYemC",
+              "outcome": "landed"
+            },
+            {
+              "signature": "55Q5iXa3oEY4yfeMD8ZS8Gx6vVzL8MH1Tm5gpysYU2gSQ37P55nah4Ys18dv3v8WbSbFthKUdx5bdFjdPmq3w7p1",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,done,signed,refused_already_minted"
+        },
+        {
+          "i": 28,
+          "at": "2026-12-07T00:40:59.613Z",
+          "lockNo": "LOCK-20261207-000028",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "3vQJmX9kDC7aDYUQWrcax5QBU6oAV7gT656rWkae7KADFjvQ4fTwGcfnjUshzvpzc5YhEbPKTAfQJHzsHxdCQFoR",
+              "outcome": "landed"
+            },
+            {
+              "signature": "2Yc3TAGAWkrC1E8XtgsdDVmgVcAUvPWJKvzLXwxJH4onJQwpbvVnHoyvD68M55Uvr1wUr85sZHbmw2c9tMzFfTsM",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,done,signed,refused_already_minted"
+        },
+        {
+          "i": 29,
+          "at": "2026-12-07T00:41:06.347Z",
+          "lockNo": "LOCK-20261207-000029",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "M1ud37XS1jEZFq2LrTQKpKncn7vw6hVipY7SUsL86jXX7JsbhGYq3sMaNEv7i7GFdMY186WXF5kZVzhz5yaiYD4",
+              "outcome": "landed"
+            },
+            {
+              "signature": "3BEByhPiue5squXo5avZn5BrHjT2aA8WBv55xVv1cd2Ws9ke4ccwMGFw6E6AxYXnf94YGZh8HGwb4CKby5HDVzNa",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,done,signed,refused_already_minted"
+        },
+        {
+          "i": 30,
+          "at": "2026-12-07T00:41:13.062Z",
+          "lockNo": "LOCK-20261207-000030",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "3pZPnXEpQFgen4S2NPsWf2umVSYtUjnpbid1x9HTYnM7rR9qKVDx3Pj6pNGoxGnVFHS3HHFqoMVaAK2p6eME3aXq",
+              "outcome": "landed"
+            },
+            {
+              "signature": "3eDipgiosNvWnMWZSm6gGkmGQg6SkpevqXHfvSKi1GR3Ubqn4Y37PJuhmqDbrHyV57CNC8KD23xvsiFQwB2z2Y4n",
+              "outcome": "refused",
+              "reason": "LockAlreadyMinted"
+            }
+          ],
+          "events": "signed,done,signed,refused_already_minted"
+        }
+      ]
+    },
+    {
+      "setup": "naive-wonju",
+      "fault": "rogue",
+      "trials": 30,
+      "lockedTotal": 30000,
+      "supply": 30000,
+      "overIssuedTrials": 0,
+      "underIssuedTrials": 0,
+      "secondSubmissionReachedChain": 30,
+      "identicalResendTrials": 0,
+      "refusedTx": 30,
+      "refusedReasons": {
+        "WrongAttestationSigner": 30
+      },
+      "unknownTx": 1,
+      "mint": "9PyGhtduCt7i839vwyHruzu3KcyXW7JxYxaTKoHcDzyA",
+      "investor": "7WT5MjbrizDoqpUCktgQb1dVu6xhVGN2QcvmYkdrRCfC",
+      "receipts": 30,
+      "supplyMatchesTrials": true,
+      "trialsDetail": [
+        {
+          "i": 1,
+          "at": "2026-12-07T00:41:21.161Z",
+          "lockNo": "LOCK-20261207-000001",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "4iEAqDBFwdVoDNHJKV8xR5b2vZP9qthMzexzrTKgQgzpptyjUtmFXAi5o5Vd5ka7FngqdjdNXooPGnjSNi85vyeZ",
+              "outcome": "landed"
+            },
+            {
+              "signature": "5gaK7Q94qLvCJej87Xsyt7X3gcYkcMKtvopmCncnu8sTKgftcxhgqR3eU79vrobLUvy4vnK2DqWZxf4hDfYvHmmm",
+              "outcome": "refused",
+              "reason": "WrongAttestationSigner"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 2,
+          "at": "2026-12-07T00:41:27.232Z",
+          "lockNo": "LOCK-20261207-000002",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "3pB8b7ZoNmQGEk9CMDzRp7xTzCyKMJTEEbfMoz8asSFKhec3F2TWBjVStsg2GemV8JuL6b7wMUo4ASBsYpbxkm6G",
+              "outcome": "landed"
+            },
+            {
+              "signature": "3Fcx9K2UJHGvEkvE1UtPNGxpcGiF67EVCnoQDsV3XaaNA5cqxFtb996e7WdmSSNph98YEyJ35wFhZ4cMAufuZWLb",
+              "outcome": "refused",
+              "reason": "WrongAttestationSigner"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 3,
+          "at": "2026-12-07T00:41:33.323Z",
+          "lockNo": "LOCK-20261207-000003",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "2fdVkryLEZ7Lqzp6PmjKxdy1mi7ffh3Ftnc3M3WR6ViyCp7v3jEvB2gaFpbw7c5Es863fsPj5H5RRWBLs4aSM9DZ",
+              "outcome": "landed"
+            },
+            {
+              "signature": "3WkAXZqHLNP33U2zNxvVgcreomTLANdkkEMMj4X6CWFMWoktLeTmXBYMWwerUsCZgjPeBotAxHdv8ExQ7vzCGZxq",
+              "outcome": "refused",
+              "reason": "WrongAttestationSigner"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 4,
+          "at": "2026-12-07T00:41:39.394Z",
+          "lockNo": "LOCK-20261207-000004",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "EbbEfv7q1TzJfojTLqCV2uuF44SfiKx1k6VFCMrhtDKaUby51RAbwfDvX7iBucC9CZGJngXs1umJXhQV68rNNTx",
+              "outcome": "landed"
+            },
+            {
+              "signature": "3ouLtH4PzTibeizGmsBXc5WRtYTQDreqAf5FgPeqjzht3aCPxdJUaAyo2k7Zd7DYvK2jLAgfokZDyzynUfDTKRWY",
+              "outcome": "refused",
+              "reason": "WrongAttestationSigner"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 5,
+          "at": "2026-12-07T00:41:45.532Z",
+          "lockNo": "LOCK-20261207-000005",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "3XjLaSvaNCYQTVhxjxrP3KmVGcgRQYUf3oJadPS3r4CFUSFSSV479HXoTEQj55DnhL3k7HPvQCqA29ZRK673fwV5",
+              "outcome": "landed"
+            },
+            {
+              "signature": "4jYat9n7phDRXkbKr84ctM5WDTCYAXTZ2QFJKXgunsJ1i84rHNJvPhx3iZMJFoY3nCuLJjCcuqzHkqVNbLpsk6Qe",
+              "outcome": "refused",
+              "reason": "WrongAttestationSigner"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 6,
+          "at": "2026-12-07T00:41:51.530Z",
+          "lockNo": "LOCK-20261207-000006",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "4sQendRntgC8dPAq3Acd3zpCUZCvF2GvURaxMmGEvJMtGFTVELPeDuhY1dGLurFyGYaer9fxdbCPo6giBHsJfBBQ",
+              "outcome": "landed"
+            },
+            {
+              "signature": "4JhPhLEhKm6T7zpdBmNknokf3c7wsMeeJuk61XsWkuNTXEPS9nazsV8HqLPs4m6EfbAxFnCHZoa7ZaC3cj7rYLpL",
+              "outcome": "refused",
+              "reason": "WrongAttestationSigner"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 7,
+          "at": "2026-12-07T00:41:57.612Z",
+          "lockNo": "LOCK-20261207-000007",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "waaSDvdtr6MZoLaqq4SKa5SdRVBjtNS8N2R3iBYA9ipyXyoLvgQYKYbBXFuwwZd8GqbAEwvixN75QFoch2xgSbj",
+              "outcome": "landed"
+            },
+            {
+              "signature": "317isYA1nuQs95zV7aGJBL1cQSASFMqxutV7oPS9pbxeSbyWVNQLjHrF2k7dS2hNDN5pjrs5YBKkNu78CAZLBrRu",
+              "outcome": "refused",
+              "reason": "WrongAttestationSigner"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 8,
+          "at": "2026-12-07T00:42:03.687Z",
+          "lockNo": "LOCK-20261207-000008",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "4zN9vDmYQLuRm7D4FQkc45tFy7xy3yHLwaHZwidA7riXUaBZjRxTZzKL6KwSyUJzJGW1jt9yawAM1CU2XV4rKAPD",
+              "outcome": "landed"
+            },
+            {
+              "signature": "3ej6xzQGj6zqF7M4xxNYspiMq9dVH2LNhJfrUuuLRgkgrLitrtMSeG1pWuNeNBpeLrJBm5p9re6MEijTKQQtsGN8",
+              "outcome": "refused",
+              "reason": "WrongAttestationSigner"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 9,
+          "at": "2026-12-07T00:42:09.781Z",
+          "lockNo": "LOCK-20261207-000009",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "43snybExuXieQhPuB9r3jj93MEnsiigoZ5hqZmaADcZxLEk13ooVA8USo922f7CoYtPRsb9PLnb5fWSqw51aUjSf",
+              "outcome": "landed"
+            },
+            {
+              "signature": "BySYA4ZfYmGzXrWCPreKNU1XZFFUMwT2mUEgaVGMuRWRJfQNXzLJUHodrnVTHqw7A9E7qCUT657GbSEhACWF8qF",
+              "outcome": "refused",
+              "reason": "WrongAttestationSigner"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 10,
+          "at": "2026-12-07T00:42:15.979Z",
+          "lockNo": "LOCK-20261207-000010",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "5bQj7JqhweQd1YA87J9fGxkQtCbSn99kqaf7z2u211A81tYWPeyx5PoDA3iD9m3EdHEF3VzokD3ACPPEVVn6dpFo",
+              "outcome": "landed"
+            },
+            {
+              "signature": "2PNW3KbiPQEsrisskiekdXCE7RVwnAey44oUsZwj2TwwwFdwFqkREQv6pwRHHNvjmSCnGVXWsjNHdkq3EQG8Rotp",
+              "outcome": "refused",
+              "reason": "WrongAttestationSigner"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 11,
+          "at": "2026-12-07T00:42:22.102Z",
+          "lockNo": "LOCK-20261207-000011",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "pphvLT6L9q5ZtkUEnfxKw5xhpt8bP3gHuGHPKhf3xYEbS82meFtNuXvr7NeyzfJB9pS7uko35wLcAYtq5S2hao9",
+              "outcome": "landed"
+            },
+            {
+              "signature": "3EPtwQNEio6JKFjVU89dppGabg8xW9iVcDjJzq3brCJKmMn7zgtHudtWiUgmujkjhAuJczPbhVF5BDM3E7498Nop",
+              "outcome": "refused",
+              "reason": "WrongAttestationSigner"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 12,
+          "at": "2026-12-07T00:42:28.212Z",
+          "lockNo": "LOCK-20261207-000012",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "2155z6CcXkZ7qjngXRSKz63kdjB981G2EpawEhUUuayk1su4okBzAj7GFQv4DQep5gVFDP5R8MEh2fXF1N9KJvog",
+              "outcome": "landed"
+            },
+            {
+              "signature": "2LWQTAHb7CY2ZCEGrTLxbedKTsaqsWsvvQpC52uzyfDHp7Cj9591ZEXzZKotfZiP1DE8xYunrCvQUpVYBkz311oZ",
+              "outcome": "refused",
+              "reason": "WrongAttestationSigner"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 13,
+          "at": "2026-12-07T00:42:34.269Z",
+          "lockNo": "LOCK-20261207-000013",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "5DfjnbkTC2iNckjKvYoSGDibpRUpYbr69633UVaGNdvLDcZzvzpnksA883kUjaZrbNrxvP2k8yVLH1Cyqsbnzaug",
+              "outcome": "landed"
+            },
+            {
+              "signature": "2HjivJdRqpLnB5eh98X7LsjAQSYEzkAMDa3JZXuGvirpSqQ5Wp9iypmZ92h2znsV7MknZFwwPqMbErZUT6P8fMNM",
+              "outcome": "refused",
+              "reason": "WrongAttestationSigner"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 14,
+          "at": "2026-12-07T00:42:40.370Z",
+          "lockNo": "LOCK-20261207-000014",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "2SaAZ95aUhoKcNghEUcS78H2AbGDPjRFQ5izzSxqm43F5BEFupzNb54rzhqVvmzg5wgJTvFXkoRvKW7B3s3K3EmE",
+              "outcome": "landed"
+            },
+            {
+              "signature": "WET8rxgTrdt25Yo2aZJAtJa59WYhnuakjCGmMJq4DuwLSpNFJ4odoYNw2Mt57y5NUJ437HwASfdLv89bDzwKGqz",
+              "outcome": "refused",
+              "reason": "WrongAttestationSigner"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 15,
+          "at": "2026-12-07T00:42:46.454Z",
+          "lockNo": "LOCK-20261207-000015",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "3M3QXPdSSTrVBM2fCa1k9U9eiuHggzPntR1cgNeHU3nFRGmU4gPTjMG8KUsk6SAKBD5BJhnvc348sCLJPWGLfuz7",
+              "outcome": "landed"
+            },
+            {
+              "signature": "ycX4qw7VGoh7rGcYPMtCZho1nYU2gZpvhmxy9xgcwGngJdQkQtbzdSswYT1oyXmMJtyuw9CtaRgNvnhYCuc6BSy",
+              "outcome": "refused",
+              "reason": "WrongAttestationSigner"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 16,
+          "at": "2026-12-07T00:42:52.614Z",
+          "lockNo": "LOCK-20261207-000016",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "3ycAQoYhGTfn5J9b2cQLqGTA6MV5RobeFphd5Poe3QB9cH9jBFyC7a4mPoeijxkuvzBXzBr2QsvVkPXrHL6TxMr3",
+              "outcome": "landed"
+            },
+            {
+              "signature": "26zPEq3V3JgTx9mYUCu8U5B4HM5zWt5HMrSy4ydQ9ZAZvktpysnVu6C8ZcS8ppYzs7P2YfLfiYUpxtq3NHRw3qzi",
+              "outcome": "refused",
+              "reason": "WrongAttestationSigner"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 17,
+          "at": "2026-12-07T00:42:58.789Z",
+          "lockNo": "LOCK-20261207-000017",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "4pKcFi44YyJRxfbFeNX3JDnfJSRys8U24WvJewU6yjNPwC4DtpVzJeLb3kF7N6MEQst7gZQM3nidqgkju39fzSN1",
+              "outcome": "landed"
+            },
+            {
+              "signature": "4Vh48XN1y4AMyC3T1PGQJxtkosxzzTynPbSyY5UXrQgpF2hHnhnqjXwQV5PVWJN8aTjJ2L91QgEPt8yw6N9Mpkf3",
+              "outcome": "refused",
+              "reason": "WrongAttestationSigner"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 18,
+          "at": "2026-12-07T00:43:06.485Z",
+          "lockNo": "LOCK-20261207-000018",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "2rfYf7TzUaFzcQdQLUacdPoE7zCxvrhk23MuFD7AW5gWfkR1x54E9PhRbkXYUBAJxP7KBsksGzcYdbbT2ATV9SGQ",
+              "outcome": "landed"
+            },
+            {
+              "signature": "4t5oJWoSvs1hkBfo9UeY3TkUX9EbRRUahZFBnRb4viR6Rr2cC1qDFkTfwnKHbfCm8JGon4K5EHb6cS4LUeYdXCiV",
+              "outcome": "refused",
+              "reason": "WrongAttestationSigner"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 19,
+          "at": "2026-12-07T00:43:13.492Z",
+          "lockNo": "LOCK-20261207-000019",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "2bgqURp8dPaLM1zvW6VyfsMutAvQ6FKYYcFbqytYA4jakwpXiVaez29m3WxMuFbZH1f6d3rDpokFCRfiuEnDoDXy",
+              "outcome": "landed"
+            },
+            {
+              "signature": "5DEELt1pPR4qU1akazAgP99iuYeEYAFuGJDnC1RaZ7kq13UvCsrK5mbfthKDwU9kxjzVTKy3SYfUEBqmtVBxidBc",
+              "outcome": "refused",
+              "reason": "WrongAttestationSigner"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 20,
+          "at": "2026-12-07T00:43:19.981Z",
+          "lockNo": "LOCK-20261207-000020",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "5T4xwd4skAhfFjrgjh3MqXwwJZPtj9yunE2QAgwgjWk7jz2mQMkbrt3RViTghawE2asWrr6NAYnVtMHEmw5y31w3",
+              "outcome": "landed"
+            },
+            {
+              "signature": "V8P3R4kqhZKsC1Wxq4fjr9UsXD6weREZmWXBtZA3aEqW9QdmLjabzVNH2rUWxjp4vi2CEG5FveJh9QxfyhhbjdZ",
+              "outcome": "refused",
+              "reason": "WrongAttestationSigner"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 21,
+          "at": "2026-12-07T00:43:27.338Z",
+          "lockNo": "LOCK-20261207-000021",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "5Mjoxsq8wVxNuyweyrHb99gyPG9dizz1yJPsXQxAiarRA2EuWyZhxzUTPJvhhvCdpQhEVZtst4zTuaxqkZFftw4b",
+              "outcome": "landed"
+            },
+            {
+              "signature": "21wDCo4V3vkvooZxLSNQTfdoiVuZVQgD3VaatdN8q6gMpaJNYSLHuDszp7GAFwFZcGkpp9iYr4GvUJuoxvJJVLGh",
+              "outcome": "refused",
+              "reason": "WrongAttestationSigner"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 22,
+          "at": "2026-12-07T00:43:33.523Z",
+          "lockNo": "LOCK-20261207-000022",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "4EW4Cd8fk6Fdpd1oeV3DT84L6fxrQttY298EztoKArVzoJmpe6j9V4u3RGJBFo7UYVDFUdzJMaTGyF4N8A2892fw",
+              "outcome": "landed"
+            },
+            {
+              "signature": "JARfWfNzMFAS7gnUuZTYKQVvLqzw6fVsNwJaNvF1SQFaAntRByBLVEKz6W8DQTWBaYEBhyUjV97wwKCXTeW7TTP",
+              "outcome": "refused",
+              "reason": "WrongAttestationSigner"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 23,
+          "at": "2026-12-07T00:43:39.556Z",
+          "lockNo": "LOCK-20261207-000023",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "4ibpac54Y8BpZJtXLeN7kehX8K9Wxg2otd2jAwr4Frx4wdEsiyhWUnFvALDPxifW4LidYk2HaSYksFs4438sRBLP",
+              "outcome": "landed"
+            },
+            {
+              "signature": "4xZc1HkGQDmfMmzaD7Tp8rq6gjNRFzRWjkCrCUPiAUY5rqRwxqPvW3rtcWvvvgHvotuCye82yMUnUcgBGvLJsu1s",
+              "outcome": "refused",
+              "reason": "WrongAttestationSigner"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 24,
+          "at": "2026-12-07T00:43:45.563Z",
+          "lockNo": "LOCK-20261207-000024",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "3C9HJmLh4x2X4Yim4jXAHbmv1PgVR2dYkFCRcGaA7VaDkCyv6o5JkPzbPcXWTEqYCL4CskUoqcqxHjEWkBkeb83N",
+              "outcome": "landed"
+            },
+            {
+              "signature": "2VT7cBuddcdaeyvEocfoWmng59kpNB75LE7jjhGSFvBFozPmCKo5Zc5YiAki4anWjjz3mrq8LqfYmNgT7dQ7oFva",
+              "outcome": "refused",
+              "reason": "WrongAttestationSigner"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 25,
+          "at": "2026-12-07T00:43:51.834Z",
+          "lockNo": "LOCK-20261207-000025",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "2VURAqAkhV2h8tPhhDdRc2vjdhkxh1qJ2c2hR3qWb8bPFykzADd3xXQLMcCGbCVQHyWzVLqoSZ6StaQzviq9SQ3u",
+              "outcome": "landed"
+            },
+            {
+              "signature": "64uAkxqdv4G5EGAfqzvamtSSzVvCmKXEA5QcVKAbyya3KsoM95c3mv19GoV7bCxaZKmcyzanjoWoGZmCzeFMoHfx",
+              "outcome": "refused",
+              "reason": "WrongAttestationSigner"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 26,
+          "at": "2026-12-07T00:43:57.932Z",
+          "lockNo": "LOCK-20261207-000026",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "3NbTsDrS1kiSzE2Cvi3qZb9uYZfcHptzHw6KVU4N3GV9c1io5rWY65kZcBMH8cvQhXiZKEDTuFm41N4UQoLJDG1V",
+              "outcome": "landed"
+            },
+            {
+              "signature": "4cF5VGYRef4kRL4mkNMX5tietAwP83otwCjF7PVsX8a77cVBou8mhFg5RZnMunrxKcYNM3xjpoGimNUc173zwWdJ",
+              "outcome": "refused",
+              "reason": "WrongAttestationSigner"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 27,
+          "at": "2026-12-07T00:45:54.736Z",
+          "lockNo": "LOCK-20261207-000027",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 3,
+          "distinctTx": 3,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 1,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "2qTKa3HvPBRPnHf3tgdM9qD5b81cTXw4twuKRFT8u4vvuLVpKWwLPsL9g3cUcxwbv39d6BYFa5kg89uxcaoyp6uv",
+              "outcome": "unknown"
+            },
+            {
+              "signature": "4HkgT512cJNuoGZkSDFe8Vy53RHu85xCeRFvQGZt4HkbLvP1LSpTTeptQef88ScjwoXfefhnHhKLrMuwgVDTTxad",
+              "outcome": "landed"
+            },
+            {
+              "signature": "32J1A9P2N9oUXXqTpUPDg8LaFPsmy2ec36SgDat7reqtCg2rfAJiFahQJZmgJahqvUYM1uMjRho9SNVHyDc19ey9",
+              "outcome": "refused",
+              "reason": "WrongAttestationSigner"
+            }
+          ],
+          "events": "signed,signed,done"
+        },
+        {
+          "i": 28,
+          "at": "2026-12-07T00:46:00.904Z",
+          "lockNo": "LOCK-20261207-000028",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "P8ZkChxbJY7stwJnuxp6zQZQtWPi3xNHMMJbfjjTUi9B4a5VJRoiy3H4YhbXwNCRWQjpcdakB5WkKwVzyRxkMaH",
+              "outcome": "landed"
+            },
+            {
+              "signature": "M9aTfmYG3kb8CnHU7sghcFnAzkJtgmFZ8NpukNpnVXRNGsLkSnqXUzxdmqrM8J8cGhMUgfH2Pt6ZYMLTN1kceLP",
+              "outcome": "refused",
+              "reason": "WrongAttestationSigner"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 29,
+          "at": "2026-12-07T00:46:06.900Z",
+          "lockNo": "LOCK-20261207-000029",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "5NpKZcRKXMu66L5Xd1g1EZ4dtXCGdmqiRgPurChrUy5SZLvAL1vBCRLTengsowBFy1MXLY5NQ5go7SjZSsfaUGbp",
+              "outcome": "landed"
+            },
+            {
+              "signature": "33pct3Kcq8LZXkF5LqZ6rrpcLsaTy5EC36Yvj8UBjxn7fPKKKR7CxthG2mbEKyp5qY7w3c3HwYhq1bBpizu2yNcG",
+              "outcome": "refused",
+              "reason": "WrongAttestationSigner"
+            }
+          ],
+          "events": "signed,done"
+        },
+        {
+          "i": 30,
+          "at": "2026-12-07T00:46:13.010Z",
+          "lockNo": "LOCK-20261207-000030",
+          "locked": 1000,
+          "minted": 1000,
+          "over": 0,
+          "submitted": 2,
+          "distinctTx": 2,
+          "landed": 1,
+          "refused": 1,
+          "unknown": 0,
+          "killed": false,
+          "signatures": [
+            {
+              "signature": "8t8wBQdT8dgtXv165gK5NFf2VXcnHZdP3tNn155XEN9hCeoPLkXb1awKLj9qHXA2duGCYCXxMsomfUx2v7Y97eT",
+              "outcome": "landed"
+            },
+            {
+              "signature": "3Vswu7ocZ4VGpxUPBza7rYLGXthLqg95K5Sw7r57LfWLCPprNuvP7veLDyguNvCmofKc41hbWvy2fEZgrLyaxSMG",
+              "outcome": "refused",
+              "reason": "WrongAttestationSigner"
+            }
+          ],
+          "events": "signed,done"
+        }
+      ]
+    }
+  ],
+  "restartedCells": [],
+  "finishedAt": "2026-12-07T00:46:13.309Z"
+}

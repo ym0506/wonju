@@ -1,0 +1,58 @@
+{
+  "cluster": "devnet",
+  "program": "2X9Yysee1kuBvpnmq4QRE5fFiFpduHVxZoBpefRK6k6R",
+  "mint": "39a94p84tckHiGVNuLS3vWEgW7CRDvJjQJU58YZJw2y8",
+  "config": "6YsVXbHECMN7jroimo5nmcCc1xd4VCX3KsyoHKhytM6q",
+  "lockText": "LOCK-2026-12-05-000001",
+  "steps": [
+    {
+      "name": "종목 등록(발행 권한은 프로그램 계정)",
+      "signature": "2q5xrGjWXgHGmYZ94x3YSqZYbGcyyrQrDhRdixvGDomJNQUwd2yMa94FikMw6126SBkbCXBw49K98ukYKMLhjscX",
+      "ok": true,
+      "err": null,
+      "supply": 0,
+      "why": [],
+      "computeUnits": 16214
+    },
+    {
+      "name": "입고 LOCK-2026-12-05-000001로 1000좌 발행",
+      "signature": "4dmDCJjfhRFqUgnHAUkBr5UpKEoFCc36vQrKP9vnzUipFNxop3DsevyvLSGtKDusysDAZtLBZvJrrFrkeYveNf48",
+      "ok": true,
+      "err": null,
+      "supply": 1000,
+      "why": [],
+      "computeUnits": 58766
+    },
+    {
+      "name": "같은 입고 번호를 새 거래로 다시 제출",
+      "signature": "3AsxThLQMbrrxgGgqTepPNKcZDhhapsxyG1VX7Ww1FMheuZsMV2FAf6mbxknJ7RtfgamHZH2eWofxpxDn2J8uFme",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6013
+          }
+        ]
+      },
+      "supply": 1000,
+      "why": [
+        "LockAlreadyMinted"
+      ],
+      "computeUnits": 21890
+    }
+  ],
+  "config_after": {
+    "admin": "9VeWuyrBQf6XoJjznUnLhFNPDGUb3guVizpHwyfeET52",
+    "registrar": "AeqyUNP9KcBrhGz5ciCfqvxMLmSHEVRF3iQLmYH7Nmtu",
+    "mint": "39a94p84tckHiGVNuLS3vWEgW7CRDvJjQJU58YZJw2y8",
+    "cap": 30000,
+    "minted": 1000,
+    "burned": 0,
+    "released": 0,
+    "lockCount": 1,
+    "releaseCount": 0,
+    "paused": false
+  },
+  "receipt": "CFqn3RgFYQg5F1zffp6pPBfh7FABy6eN66nX919RkiN3"
+}
