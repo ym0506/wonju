@@ -1,0 +1,15 @@
+{
+  "name": "wonju",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "first": "node --no-deprecation scripts/first.mjs",
+    "experiment": "node --no-deprecation sim/experiment.mjs",
+    "desk": "node --no-deprecation sim/desk.mjs"
+  },
+  "dependencies": {
+    "@solana/spl-token": "^0.4.9",
+    "@solana/web3.js": "^1.98.0",
+    "bs58": "^4.0.1"
+  }
+}
