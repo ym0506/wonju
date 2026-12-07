@@ -36,7 +36,7 @@ sequenceDiagram
 
 ## 왜 수량인가
 
-원주 없이 DR이 발행된 적이 있습니다. 미국 SEC는 원주가 예탁되기 전에 먼저 발행되는 ADR(pre-release)을 부적절하게 다룬 예탁은행과 증권사를 15건 제재했고 합의금이 4억 3,200만 달러에 가깝습니다([SEC 집계](https://www.sec.gov/adr-enforcement)). 그 바람에 외국 발행사의 유통 증권 수가 부풀었다는 게 SEC의 설명입니다([보도자료 2018-306](https://www.sec.gov/news/press-release/2018-306)).
+원주 없이 DR이 발행된 적이 있습니다. 미국 SEC는 원주가 예탁되기 전에 먼저 발행되는 ADR(pre-release)을 부적절하게 다룬 예탁은행과 증권사를 15건 제재했고 합의금이 4억 3,200만 달러를 넘습니다([SEC 집계](https://www.sec.gov/adr-enforcement), [보도자료 2020-29](https://www.sec.gov/newsroom/press-releases/2020-29)). 그 바람에 외국 발행사의 유통 증권 수가 부풀었다는 게 SEC의 설명입니다([보도자료 2018-306](https://www.sec.gov/news/press-release/2018-306)).
 
 한국 DR 실무에서는 기관이 확인합니다. 예탁결제원 KDR 자료를 보면 원주보관기관이 입고를 확인해 알린 뒤에 DR이 발행됩니다([예탁결제원 자료](https://aecsd.org/upload/iblock/94c/3.pdf) 11쪽). 2026년 7월 SK하이닉스 ADR 상호전환 절차를 설명한 기사에는 예탁결제원이 발행사가 정한 발행 한도를 확인하고 한도 안에서만 예탁기관에 통보한다고 나옵니다([뉴스토마토 2026-07-15](https://www.newstomato.com/ReadNews.aspx?no=1307208)). 이 입고 확인과 한도 확인을 프로그램의 발행 조건으로 옮겼습니다. KDR은 방향이 반대라서(외국 주식이 원주) 절차만 참고했습니다.
 
